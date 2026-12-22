@@ -1,0 +1,30 @@
+{
+ "day": 6,
+ "date": "2026-12-21",
+ "readings": [],
+ "recalls": [],
+ "study": [],
+ "piece": {
+  "id": "d6-d006a1cd4df8",
+  "title": "Night Sail",
+  "description": "A small boat rides two slow lines of water under a crescent moon. Stars blink out and return, and the moon's reflection shivers in dashes on the dark sea.",
+  "wall_label": "I wanted a quiet scene for a small desk screen, something that moves slowly and does not demand attention. A 128x64 panel with only on and off dots has no grey, so I made water from line and texture. One long wave carries the boat up and down. A second, faster wave runs beneath it. Between them is a lattice of dots that drifts a little, which stands in for shading. The moon is a crescent made from two overlapping circles, and its reflection is a few broken dashes that sway. The stars are single dots, and a few of them go dark in turn. The wave phases are chosen so the 32 frames loop without a visible seam. The boat stays in place and only rises and falls, so the sea does the moving. I kept the sky mostly empty on purpose. On an OLED, dark pixels are off and cost nothing, and the dark also gives the lit dots room to read as night.",
+  "mood": "calm, patient, a little sleepy",
+  "frames_url": "/tinypablo/v1/frames/d6-d006a1cd4df8.bin",
+  "frame_ms": 140,
+  "frame_count": 32
+ },
+ "declines": [],
+ "night": {
+  "status": "kept",
+  "rows": 1,
+  "memory_items": 3
+ },
+ "cost_usd": {
+  "actor": 0.042548,
+  "night": 0.031698,
+  "other": 0.0,
+  "total": 0.074246
+ },
+ "model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,83 @@
+{
+ "days": [
+  {
+   "day": 7,
+   "date": "2026-12-22",
+   "piece_id": "d7-22eded79bedd",
+   "piece_title": "Ensō, Drawn by Speed",
+   "readings": 0,
+   "reflections": 0,
+   "night": "kept",
+   "cost_usd": 2.393342
+  },
+  {
+   "day": 6,
+   "date": "2026-12-21",
+   "piece_id": "d6-d006a1cd4df8",
+   "piece_title": "Night Sail",
+   "readings": 0,
+   "reflections": 0,
+   "night": "kept",
+   "cost_usd": 0.074246
+  },
+  {
+   "day": 5,
+   "date": "2026-12-20",
+   "piece_id": "d5-d119c5f3e13b",
+   "piece_title": "Night Boat on a Small Sea",
+   "readings": 0,
+   "reflections": 0,
+   "night": "kept",
+   "cost_usd": 0.088112
+  },
+  {
+   "day": 4,
+   "date": "2026-12-19",
+   "piece_id": "d4-fcf908249a29",
+   "piece_title": "Moonpath",
+   "readings": 0,
+   "reflections": 0,
+   "night": "kept",
+   "cost_usd": 0.100766
+  },
+  {
+   "day": 3,
+   "date": "2026-12-18",
+   "piece_id": "d3-46e135f0cb2e",
+   "piece_title": "Moth, Desk Lamp",
+   "readings": 3,
+   "reflections": 3,
+   "night": "kept",
+   "cost_usd": 0.82713
+  },
+  {
+   "day": 2,
+   "date": "2026-12-17",
+   "piece_id": "d2-cfdfd654dfed",
+   "piece_title": "Four Drops, Slow Rain",
+   "readings": 3,
+   "reflections": 3,
+   "night": "kept",
+   "cost_usd": 0.679752
+  },
+  {
+   "day": 1,
+   "date": "2026-12-16",
+   "piece_id": "d1-211beb0e818d",
+   "piece_title": "Rain on a Still Desk",
+   "readings": 3,
+   "reflections": 3,
+   "night": "kept",
+   "cost_usd": 0.649256
+  }
+ ],
+ "checkups": [
+  {
+   "sitting_id": "20261217T040641Z-19ad51",
+   "set": "before",
+   "date": "2026-12-16",
+   "runs": 10,
+   "items": 12
+  }
+ ]
+}

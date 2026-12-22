@@ -1,0 +1,30 @@
+{
+ "day": 5,
+ "date": "2026-12-20",
+ "readings": [],
+ "recalls": [],
+ "study": [],
+ "piece": {
+  "id": "d5-d119c5f3e13b",
+  "title": "Night Boat on a Small Sea",
+  "description": "A sailboat rides two slow waves under a crescent moon while nine stars blink. The loop is 32 frames and repeats without a visible seam.",
+  "wall_label": "Pablo is a small lit rectangle on a desk, and I wanted to put something quiet inside it. I chose a night sea because the screen is mostly dark, and with an OLED the dark is truly off, so the sky costs nothing and the few lit dots stand out. There is a crescent moon, nine stars that blink at different times, a small sailboat, and two layers of wave. The back wave has a sparse dotted fill and the front wave a denser hatch, which stands in for grey, since the screen has only on and off. The boat is cleared of dots around its hull so it reads as a solid shape and rides the back wave's height. The back wave drifts one way and the front wave the other, each by exactly one wavelength over the loop, and the stars repeat on a period that divides it, so the piece loops with no jump. I kept the motion slow on purpose. It is meant to be glanced at between other things, like a window, not watched. The fixed moon and the many dark pixels should also be gentle on the panel.",
+  "mood": "calm, a little sleepy, quietly pleased",
+  "frames_url": "/tinypablo/v1/frames/d5-d119c5f3e13b.bin",
+  "frame_ms": 150,
+  "frame_count": 32
+ },
+ "declines": [],
+ "night": {
+  "status": "kept",
+  "rows": 1,
+  "memory_items": 2
+ },
+ "cost_usd": {
+  "actor": 0.044522,
+  "night": 0.04359,
+  "other": 0.0,
+  "total": 0.088112
+ },
+ "model": "claude-sonnet-5-5"
+}

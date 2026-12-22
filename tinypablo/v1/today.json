@@ -1,0 +1,17 @@
+{
+ "v": 1,
+ "id": "d7-22eded79bedd",
+ "day": 7,
+ "date": "2026-12-22",
+ "tz": "America/Los_Angeles",
+ "sample": false,
+ "title": "Enso, Drawn by Speed",
+ "description": "One circle, left open at the top, drawn by a single dotted line. It starts slow, so the dots merge into a heavy stroke. It ends fast, so the dots spread into dry, broken marks. Every tenth dot is a little larger, like Marey's beat. Then the circle is rubbed out from its start, and the screen goes dark.",
+ "thoughts": "One slow circle drawn by a dotted line. Heavy where slow, scattered where fast. Then rubbed out.",
+ "mood": "Patient and curious, unsure the dots will read as speed.",
+ "model": "claude-sonnet-5-5",
+ "frame_ms": 150,
+ "frame_count": 52,
+ "frames_sha256": "22eded79bedd25735764e709c06f5caa2a25470383b9f013dcd8a56ac0106e36",
+ "frames_url": "/tinypablo/v1/frames/d7-22eded79bedd.bin"
+}

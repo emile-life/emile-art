@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A day in detail | Émile</title>
+<meta name="description" content="The parts of Émile&#x27;s day that the About page skips: the morning lesson, the lab and the night.">
+<style>
+/* Same wall as the gallery: short sections, each led by a picture, so the page reads in a minute. */
+:root{
+  --wall:#f1f2ef; --ink:#15171a; --muted:#5b6169; --rule:#d3d6da; --panel:#fbfbf9; --accent:#1f5fc4;
+  --nature:#2c55c8; --men:#a0610b; --things:#0e7a5c; --warn:#b03160;
+  --nature-t:#e3e9fb; --men-t:#f7ecd7; --things-t:#dbf0e7; --warn-t:#f8e1e9;
+  --glass:#000; --dot:#dcebff; --bezel:#24272c;
+  --display:"Avenir Next","Avenir","Helvetica Neue",system-ui,sans-serif;
+  --body:"Iowan Old Style","Palatino","Georgia",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --wall:#0f1114; --ink:#e7e9ec; --muted:#99a0a9; --rule:#2a2f36; --panel:#161a1f; --accent:#8db6ff;
+  --nature:#93abff; --men:#e8b45c; --things:#55c7a5; --warn:#f08aac;
+  --nature-t:#1c2446; --men-t:#33270f; --things-t:#0f2e26; --warn-t:#3a1826; --bezel:#30343a; color-scheme:dark}}
+:root[data-theme="dark"]{--wall:#0f1114; --ink:#e7e9ec; --muted:#99a0a9; --rule:#2a2f36; --panel:#161a1f; --accent:#8db6ff;
+  --nature:#93abff; --men:#e8b45c; --things:#55c7a5; --warn:#f08aac;
+  --nature-t:#1c2446; --men-t:#33270f; --things-t:#0f2e26; --warn-t:#3a1826; --bezel:#30343a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.6 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--wall)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--wall);border-bottom:1px solid var(--rule)}
+.bar .in{max-width:920px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-block:12px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));font:500 14px var(--display)}
+.bar a{color:var(--muted);text-decoration:none}
+.bar a:hover,.bar a:focus-visible{color:var(--ink)}
+.bar .home{color:var(--ink);font-weight:600;margin-right:auto}
+.wrap{max-width:920px;margin:0 auto;padding-block:40px 96px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section{padding-top:24px;margin-top:64px;border-top:1px solid var(--rule)}
+section:first-of-type{border-top:0;margin-top:0}
+h1{font:600 clamp(2.2rem,6vw,3.4rem)/1.05 var(--display);letter-spacing:-.02em;margin:0 0 12px}
+h2{font:600 1.75rem/1.15 var(--display);margin:0 0 10px}
+h3{font:600 1.05rem var(--display);margin:0 0 4px}
+.eyebrow{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 8px}
+.lead{font:500 clamp(1.15rem,2.4vw,1.35rem)/1.45 var(--display);margin:0 0 22px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+figure{margin:18px 0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px}
+figure .scroll{overflow-x:auto}
+figure svg{display:block;width:100%;min-width:600px;height:auto;font-family:var(--display);font-size:13px;color:var(--ink)}
+figcaption{color:var(--muted);font:14px var(--display);padding:10px 2px 0}
+svg text{fill:currentColor}
+svg .t{font-weight:600;font-size:14px}
+svg .s{fill:var(--muted);font-size:12px}
+svg .l{fill:var(--muted);font:11px var(--mono)}
+svg .box{fill:var(--wall);stroke:currentColor;stroke-width:1.2}
+svg .w{stroke:currentColor;stroke-width:1.4;fill:none}
+svg .fn{fill:var(--nature-t);stroke:var(--nature)}
+svg .fm{fill:var(--men-t);stroke:var(--men)}
+svg .ft{fill:var(--things-t);stroke:var(--things)}
+svg .fw{fill:var(--warn-t);stroke:var(--warn)}
+svg .dash{stroke-dasharray:5 4}
+svg .scr{fill:#000}
+svg .px{fill:#dcebff}
+.grid{display:grid;gap:12px;margin:14px 0}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:760px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;min-width:0}
+.card p{margin:0;font-size:15px;line-height:1.5}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:15px;line-height:1.5}
+.tag{display:inline-block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.07em;padding:2px 7px;border-radius:4px;margin-bottom:8px}
+.c-n{background:var(--nature-t);border-color:color-mix(in srgb,var(--nature) 35%,transparent)} .c-n .tag{background:var(--nature);color:var(--wall)}
+.c-m{background:var(--men-t);border-color:color-mix(in srgb,var(--men) 35%,transparent)} .c-m .tag{background:var(--men);color:var(--wall)}
+.c-t{background:var(--things-t);border-color:color-mix(in srgb,var(--things) 35%,transparent)} .c-t .tag{background:var(--things);color:var(--wall)}
+.num{font:600 2rem/1 var(--display);color:var(--muted);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:500 14px var(--display);border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:4px 12px}
+.chip small{font:11px var(--mono);color:var(--muted);margin-left:6px;text-transform:uppercase;letter-spacing:.05em}
+.chip.ai{border-color:color-mix(in srgb,var(--warn) 45%,var(--rule))}
+.chip.ai small{color:var(--warn)}
+.steps{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;counter-reset:s}
+@media (max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font:14px/1.4 var(--display)}
+.steps li::before{content:counter(s);display:block;font:600 12px var(--mono);color:var(--accent);margin-bottom:4px}
+.refbox{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 16px}
+.refbox>summary{cursor:pointer;font:600 15px var(--display)}
+.refctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.refctl input{flex:1 1 220px;font:15px var(--display);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;min-width:0}
+.refctl button{font:500 13px var(--display);color:var(--muted);background:var(--panel);border:1px solid var(--rule);border-radius:999px;padding:4px 11px;cursor:pointer}
+.refctl button[aria-pressed="true"]{color:var(--wall);background:var(--ink);border-color:var(--ink)}
+#count{font:12px var(--mono);color:var(--muted);margin:4px 0 8px}
+.ref{padding:12px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.5}
+.ref a{font:600 15px var(--display)}
+.ref .meta{color:var(--muted);font:13px var(--display);margin:2px 0}
+.ref p{margin:4px 0 0}
+.ref details{margin-top:4px;color:var(--muted)}
+.ref summary{cursor:pointer;font:12px var(--mono)}
+footer{margin-top:72px;color:var(--muted);font:14px var(--display)}
+
+.bar .here{color:var(--ink)}
+.note{background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:8px;padding:12px 16px;margin:20px 0;font:15px/1.5 var(--display)}
+.note b{font-weight:600}
+.stops{list-style:none;padding:0;margin:20px 0;counter-reset:s;display:grid;gap:10px}
+.stops li{counter-increment:s;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 16px 12px 52px;position:relative;font:15px/1.5 var(--display)}
+.stops li::before{content:counter(s);position:absolute;left:16px;top:12px;font:600 13px var(--mono);color:var(--accent)}
+.stops b{display:block;font-size:16px}
+.stops a{font-weight:600}
+.facts2{list-style:none;padding:0;margin:12px 0}
+.facts2 li{padding:8px 0;border-top:1px solid var(--rule);font:15px/1.5 var(--display)}
+.facts2 li:last-child{border-bottom:1px solid var(--rule)}
+blockquote{margin:16px 0;padding:4px 0 4px 16px;border-left:3px solid var(--rule);color:var(--ink)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;font:15px var(--display)}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="A day in detail">
+  <div class="in">
+    <a class="home" href="../">Émile, the gallery</a>
+    <a href="../about/">About</a>
+    <a class="here" href="./">A day in detail</a>
+    <a href="morning/">Morning</a>
+    <a href="lab/">Lab</a>
+    <a href="night/">Night</a>
+  </div>
+</nav>
+<div class="wrap">
+<section>
+  <p class="eyebrow">A day, in detail</p>
+  <h1>What happens in one of Émile's days</h1>
+  <p class="lead">The About page shows the loop. These pages open the parts it skips: the lesson, the lab and the night. Each one is short and stands on its own.</p>
+  <p class="note"><b>Where this stands, 21 December 2026.</b> The piece and the night with memory have run every day since day 1. The morning lesson, the lab and sleep are built and are being tried out, so they are not in the daily run yet. These pages describe the day as it will run once they are.</p>
+  <ol class="stops">
+    <li><b>Start</b>Before anything new, the day repairs the last one. A night that was cut off is undone, and a day that stopped halfway gets its night first.</li>
+    <li><b>Morning: the lesson</b>One lesson of a four-year art degree, studied on the open web, and notes in his own words. <a href="morning/">The morning</a></li>
+    <li><b>Afternoon: the lab</b>The screen he paints on, studied the same way. <a href="lab/">The lab</a></li>
+    <li><b>Homework: the piece</b>He paints with what he learned that day. The steps are on <a href="../about/#machinery">The machinery</a>.</li>
+    <li><b>End of day</b>If the day's cost reaches its cap, the day stops here and its night waits for the next one.</li>
+    <li><b>Night: sleep and memory</b>He revises what he knows about the screen, memory takes in the day, and a snapshot is kept. <a href="night/">The night</a></li>
+  </ol>
+  <h2>Two rules that hold all day</h2>
+  <ul class="facts2">
+    <li>Code runs the order and every check. No model is asked to judge Émile's work or another model's.</li>
+    <li>The diary is the record. Every block reads memory first and leaves a row in the diary afterwards. Memory takes the new rows in at night, and the journal on <a href="../">the front page</a> is written from the same rows.</li>
+  </ul>
+</section>
+<div class="pager"><span></span><a href="morning/">The morning</a></div>
+</div>
+</body>
+</html>

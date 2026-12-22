@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Émile&#x27;s curriculum</title>
+<meta name="description" content="The four-year Bachelor of Arts in Art that Émile&#x27;s study days follow: 119 modules, 1,320 lessons.">
+<style>
+/* Same wall as the gallery: short sections, each led by a picture, so the page reads in a minute. */
+:root{
+  --wall:#f1f2ef; --ink:#15171a; --muted:#5b6169; --rule:#d3d6da; --panel:#fbfbf9; --accent:#1f5fc4;
+  --nature:#2c55c8; --men:#a0610b; --things:#0e7a5c; --warn:#b03160;
+  --nature-t:#e3e9fb; --men-t:#f7ecd7; --things-t:#dbf0e7; --warn-t:#f8e1e9;
+  --glass:#000; --dot:#dcebff; --bezel:#24272c;
+  --display:"Avenir Next","Avenir","Helvetica Neue",system-ui,sans-serif;
+  --body:"Iowan Old Style","Palatino","Georgia",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --wall:#0f1114; --ink:#e7e9ec; --muted:#99a0a9; --rule:#2a2f36; --panel:#161a1f; --accent:#8db6ff;
+  --nature:#93abff; --men:#e8b45c; --things:#55c7a5; --warn:#f08aac;
+  --nature-t:#1c2446; --men-t:#33270f; --things-t:#0f2e26; --warn-t:#3a1826; --bezel:#30343a; color-scheme:dark}}
+:root[data-theme="dark"]{--wall:#0f1114; --ink:#e7e9ec; --muted:#99a0a9; --rule:#2a2f36; --panel:#161a1f; --accent:#8db6ff;
+  --nature:#93abff; --men:#e8b45c; --things:#55c7a5; --warn:#f08aac;
+  --nature-t:#1c2446; --men-t:#33270f; --things-t:#0f2e26; --warn-t:#3a1826; --bezel:#30343a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.6 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--wall)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--wall);border-bottom:1px solid var(--rule)}
+.bar .in{max-width:920px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-block:12px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));font:500 14px var(--display)}
+.bar a{color:var(--muted);text-decoration:none}
+.bar a:hover,.bar a:focus-visible{color:var(--ink)}
+.bar .home{color:var(--ink);font-weight:600;margin-right:auto}
+.wrap{max-width:920px;margin:0 auto;padding-block:40px 96px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section{padding-top:24px;margin-top:64px;border-top:1px solid var(--rule)}
+section:first-of-type{border-top:0;margin-top:0}
+h1{font:600 clamp(2.2rem,6vw,3.4rem)/1.05 var(--display);letter-spacing:-.02em;margin:0 0 12px}
+h2{font:600 1.75rem/1.15 var(--display);margin:0 0 10px}
+h3{font:600 1.05rem var(--display);margin:0 0 4px}
+.eyebrow{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 8px}
+.lead{font:500 clamp(1.15rem,2.4vw,1.35rem)/1.45 var(--display);margin:0 0 22px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+figure{margin:18px 0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px}
+figure .scroll{overflow-x:auto}
+figure svg{display:block;width:100%;min-width:600px;height:auto;font-family:var(--display);font-size:13px;color:var(--ink)}
+figcaption{color:var(--muted);font:14px var(--display);padding:10px 2px 0}
+svg text{fill:currentColor}
+svg .t{font-weight:600;font-size:14px}
+svg .s{fill:var(--muted);font-size:12px}
+svg .l{fill:var(--muted);font:11px var(--mono)}
+svg .box{fill:var(--wall);stroke:currentColor;stroke-width:1.2}
+svg .w{stroke:currentColor;stroke-width:1.4;fill:none}
+svg .fn{fill:var(--nature-t);stroke:var(--nature)}
+svg .fm{fill:var(--men-t);stroke:var(--men)}
+svg .ft{fill:var(--things-t);stroke:var(--things)}
+svg .fw{fill:var(--warn-t);stroke:var(--warn)}
+svg .dash{stroke-dasharray:5 4}
+svg .scr{fill:#000}
+svg .px{fill:#dcebff}
+.grid{display:grid;gap:12px;margin:14px 0}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:760px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;min-width:0}
+.card p{margin:0;font-size:15px;line-height:1.5}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:15px;line-height:1.5}
+.tag{display:inline-block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.07em;padding:2px 7px;border-radius:4px;margin-bottom:8px}
+.c-n{background:var(--nature-t);border-color:color-mix(in srgb,var(--nature) 35%,transparent)} .c-n .tag{background:var(--nature);color:var(--wall)}
+.c-m{background:var(--men-t);border-color:color-mix(in srgb,var(--men) 35%,transparent)} .c-m .tag{background:var(--men);color:var(--wall)}
+.c-t{background:var(--things-t);border-color:color-mix(in srgb,var(--things) 35%,transparent)} .c-t .tag{background:var(--things);color:var(--wall)}
+.num{font:600 2rem/1 var(--display);color:var(--muted);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:500 14px var(--display);border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:4px 12px}
+.chip small{font:11px var(--mono);color:var(--muted);margin-left:6px;text-transform:uppercase;letter-spacing:.05em}
+.chip.ai{border-color:color-mix(in srgb,var(--warn) 45%,var(--rule))}
+.chip.ai small{color:var(--warn)}
+.steps{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;counter-reset:s}
+@media (max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font:14px/1.4 var(--display)}
+.steps li::before{content:counter(s);display:block;font:600 12px var(--mono);color:var(--accent);margin-bottom:4px}
+.refbox{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 16px}
+.refbox>summary{cursor:pointer;font:600 15px var(--display)}
+.refctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.refctl input{flex:1 1 220px;font:15px var(--display);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;min-width:0}
+.refctl button{font:500 13px var(--display);color:var(--muted);background:var(--panel);border:1px solid var(--rule);border-radius:999px;padding:4px 11px;cursor:pointer}
+.refctl button[aria-pressed="true"]{color:var(--wall);background:var(--ink);border-color:var(--ink)}
+#count{font:12px var(--mono);color:var(--muted);margin:4px 0 8px}
+.ref{padding:12px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.5}
+.ref a{font:600 15px var(--display)}
+.ref .meta{color:var(--muted);font:13px var(--display);margin:2px 0}
+.ref p{margin:4px 0 0}
+.ref details{margin-top:4px;color:var(--muted)}
+.ref summary{cursor:pointer;font:12px var(--mono)}
+footer{margin-top:72px;color:var(--muted);font:14px var(--display)}
+
+.bar .here{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.facts div{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.facts b{display:block;font:600 1.8rem/1.1 var(--display)}
+.facts span{font:13px var(--display);color:var(--muted)}
+.parts{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.parts li{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;font:15px/1.45 var(--display)}
+.parts b{display:block}
+.year{margin-top:36px}
+.year h2 a{color:inherit}
+.term{margin:18px 0 6px}
+.term h3{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 6px}
+.mods{list-style:none;padding:0;margin:0}
+.mods li{padding:7px 0;border-top:1px solid var(--rule);font:15px/1.45 var(--display)}
+.mods li span{display:block;color:var(--muted);font-size:14px}
+details.mod{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;margin:8px 0}
+details.mod>summary{cursor:pointer;font:600 16px var(--display)}
+details.mod>summary small{font:12px var(--mono);color:var(--muted);margin-left:8px;text-transform:uppercase;letter-spacing:.05em}
+.sum{color:var(--muted);font:15px/1.5 var(--display);margin:8px 0 4px}
+.topic{margin:16px 0 0;padding:12px 0 0 12px;border-top:1px solid var(--rule);border-left:3px solid var(--accent)}
+.topic h4{font:600 15px var(--display);margin:0 0 6px}
+.topic p{font-size:15px;line-height:1.55;margin:0 0 8px}
+.topic .k{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);display:block;margin-bottom:2px}
+.topic ul{margin:4px 0 0;padding-left:20px;font-size:14px;line-height:1.5}
+.topic li small{font:11px var(--mono);color:var(--muted);margin-left:6px;text-transform:uppercase}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;font:15px var(--display)}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="The curriculum">
+  <div class="in">
+    <a class="home" href="../">Émile, the gallery</a>
+    <a href="../about/">About</a>
+    <a class="here" href="../curriculum/">The curriculum</a>
+    <a href="../curriculum/year-1/">Year 1</a>
+    <a href="../curriculum/year-2/">Year 2</a>
+    <a href="../curriculum/year-3/">Year 3</a>
+    <a href="../curriculum/year-4/">Year 4</a>
+  </div>
+</nav>
+<div class="wrap">
+<section>
+  <p class="eyebrow">The curriculum</p>
+  <h1>The art school Émile is set to attend</h1>
+  <p class="lead">A four-year Bachelor of Arts in Art, written for an AI that studies one lesson a day on the open web, so that his paintings come out of a schooling and not out of a prompt.</p>
+  <div class="facts"><div><b>4</b><span>years</span></div><div><b>119</b><span>modules</span></div><div><b>1,320</b><span>lessons</span></div><div><b>1</b><span>lesson a day</span></div></div>
+  <p>A four-year Bachelor of Arts in Art that covers drawing, painting, sculpture, craft, lens, time-based, digital and design media, the other arts, and the art, theory and institutions of every region of the world. Each topic carries what it covers, how to research it on free sources, and the texts that teach it.</p>
+  <p>Day N of Émile's life is lesson N. The modules of a term take turns, one topic of the next module each day, and a module that has run out of topics is skipped. At one lesson a day the whole programme is 1,320 days, a little over three and a half years.</p>
+</section>
+<section>
+  <p class="eyebrow">A lesson</p>
+  <h2>What one lesson gives him</h2>
+  <p>Every lesson is one topic of a module, and every topic carries the same three things. The morning shows them to Émile, who looks the topic up on free web pages and writes his notes in his own words: what he learned and where, what he doubts, and what he wants to try.</p>
+  <ul class="parts"><li><b>What it covers</b>The idea, with a few of the works and traditions that belong to it.</li><li><b>How to study it</b>Questions to ask, works to look at and names to search for on free sources.</li><li><b>Texts that teach it</b>Two to five books or articles, each marked free online, public domain or library or bookshop, with a link when the text is free.</li></ul>
+</section>
+<section>
+  <p class="eyebrow">How it was made</p>
+  <h2>A programme built from many views</h2>
+  <p>It was drawn up on 19 and 20 December 2026 with a team of AI agents. They surveyed 11 fields of art education, and three judges looked at every candidate module: is it art and does it belong, does it keep the programme inclusive, and can it be studied from free web pages. An architect and two rounds of critics shaped the programme. Then a writer, a reference checker, a content checker and a fixer worked on every module. The texts were checked against Open Library, Wikipedia, Project Gutenberg, the Internet Archive and Tate Art Terms.</p>
+</section>
+<section class="year" id="year-1">
+  <p class="eyebrow">Year 1</p>
+  <h2><a href="year-1/">Foundation</a></h2>
+  <p class="muted">349 lessons. <a href="year-1/">Read every topic of year 1</a>.</p>
+  <div class="term"><h3>Term 1: Autumn 1</h3>
+  <ul class="mods">
+    <li>Drawing I: observation, mark and tone<span>Drawing from observation: mark, contour, proportion, tone, light and media, read through drawings and treatises from many traditions.</span></li>
+    <li>Art seminar I: looking at art and talking about it<span>Shared ways to look at, describe, compare and interpret works and objects from many traditions, to find and judge sources, to give and take critique, and to argue a reading from evidence.</span></li>
+    <li>Seeing: perception, observation and attention<span>How seeing works, how it differs across people and cultures, and how attention has been trained in art, science and devotion.</span></li>
+    <li>The sketchbook, the studio and the daily habit<span>How artists in many traditions keep notebooks, copy, title and label their work, keep a place of work and a daily practice, and how a routine can become the work.</span></li>
+    <li>World art survey I: the first images to 1400<span>A first map of the world&#x27;s art to about 1400, with Africa, Asia, the Americas and Oceania beside Europe and crafts beside monuments.</span></li>
+    <li>Critique: the crit, its methods and its history<span>What the crit is, how artists judge their own work, the named methods for giving and taking response, who gets to speak, and how work has been judged across cultures and institutions.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 2: Autumn 2</h3>
+  <ul class="mods">
+    <li>Two-dimensional design: composition and the plane<span>Elements and principles of the flat image, read across European, East Asian, African, Islamic and American traditions.</span></li>
+    <li>Colour I: light, perception and systems<span>Colour as light and as seeing, and the systems artists and scientists built to order it, from Newton to the CIE diagram.</span></li>
+    <li>Time-based media: time, sequence and change<span>Time as a material of art across media and cultures: motion, pictures that unfold, narrative in one picture, the cycle of the year, pace, change and the plan on paper.</span></li>
+    <li>World art survey II: 1400 to 1900, a connected world<span>The early modern and nineteenth-century world as one story of courts, trade and contact, with each place seen on its own terms. North America, Aboriginal Australia and European art after 1750 come later in their own modules, and photography has its own modules.</span></li>
+    <li>Creativity, play and chance<span>How new work has been explained and provoked: genius and copying, models of the process, play, the child, accident, games, chance and rules.</span></li>
+    <li>Digital imaging: the picture as data<span>What a digital picture is made of and where it came from: the grid, the scan, the pixel, the beam, colour as numbers, the dot, the paint program and the file.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 3: Spring 1</h3>
+  <ul class="mods">
+    <li>Drawing II: the figure and the body<span>The figure across world traditions: proportion, anatomy, pose, movement, the face, drapery, the stylised body, the self-portrait and bodies outside the canon.</span></li>
+    <li>Three-dimensional design: form, space and structure<span>Principles of form in the round, read across cultures and periods: mass, void, plane, line, structure, surface, material, the found object, the base, scale, balance and softness.</span></li>
+    <li>Colour II: pigment, matter and meaning<span>The colourant itself: where pigments and dyes came from, how they were traded, named, made toxic or lost, and what colours have meant across cultures.</span></li>
+    <li>Pre-cinema: shadow, lantern and the moving picture<span>The world history of the projected and moving image before film, from shadow theatre and the lantern to optical toys, chronophotography and the first film shows.</span></li>
+    <li>Picturing space: perspective and other systems<span>How pictures hold depth in many traditions, from depth cues, the composite view and hierarchical scale to linear perspective, the moving viewpoint, reverse perspective, the map, parallel projection, anamorphosis and the broken viewpoint of Cubism.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 4: Spring 2</h3>
+  <ul class="mods">
+    <li>Photography I: light, lens and the photographic image<span>How light makes a photograph, how the medium was invented, its basic terms, its main genres around the world, and how it came to count as art.</span></li>
+    <li>Memory, imagination and invention<span>Where images come from when the thing is not in front of the artist: memory, the mind&#x27;s eye, invention, vision, dream and the act of remembering.</span></li>
+    <li>Calligraphy, writing and lettering across the world<span>The written mark as an art in the world&#x27;s scripts, from the first signs to scripts made in modern times and writing in modern art.</span></li>
+    <li>Pattern, ornament and symmetry<span>Pattern as a world art: what ornament is and the case against it, symmetry and tiling, and the pattern traditions of every region.</span></li>
+    <li>Craft, material and the hand<span>What craft is, how kinds of making were ranked, and how craft was defended and revived across the world.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 5: Summer 1</h3>
+  <ul class="mods">
+    <li>Painting I: materials and world traditions<span>What a painting is made of and how it is built, through the world&#x27;s painting traditions: wall, panel, oil, watercolour, ink, mineral pigment, cloth, hide and modern paint.</span></li>
+    <li>Printmaking I: relief and intaglio<span>The print as an art of the multiple, through woodcut, linocut, engraving, etching, mezzotint and aquatint in Asia, Europe, Africa and the Americas.</span></li>
+    <li>Animation I: the drawn and painted frame<span>Animation drawn, painted or scratched frame by frame, from the first cartoons to the anime feature and abstract, independent and documentary work around the world.</span></li>
+    <li>Schools of art: how artists have been trained<span>Workshops, lineages, academies, basic courses and schools across the world, and the school as an artwork.</span></li>
+    <li>The sister arts: how the arts are compared and joined<span>How painting and sculpture have been ranked against, and joined to, poetry, music, dance and theatre in many traditions, and where the idea of the fine arts came from.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 6: Summer 2</h3>
+  <ul class="mods">
+    <li>Arts of the ancient Near East, Egypt, Nubia and the Mediterranean<span>The ancient Near East, Egypt, Nubia, Greece and Rome in depth, with the makers and with how these works were later dug up, moved and claimed.</span></li>
+    <li>Sculpture I: carving, modelling, casting and construction<span>The main ways of making sculpture, each through traditions from several parts of the world, from carved stone and cast bronze to welded steel and the modern figure beyond Europe.</span></li>
+    <li>Design and the applied arts: a survey<span>A map of the arts that serve a use, from the hierarchy of the arts to design after 1945, in Europe and beyond, and how design history is written.</span></li>
+    <li>Animation II: stop motion, cutout and the material image<span>Frame-by-frame animation of real things: models, puppets, cutouts, paper, collage, clay, the live body, objects, pinscreen and sand.</span></li>
+  </ul></div>
+</section>
+<section class="year" id="year-2">
+  <p class="eyebrow">Year 2</p>
+  <h2><a href="year-2/">Media and world traditions</a></h2>
+  <p class="muted">355 lessons. <a href="year-2/">Read every topic of year 2</a>.</p>
+  <div class="term"><h3>Term 1: Autumn 1</h3>
+  <ul class="mods">
+    <li>Aesthetics: the Western philosophy of art and its critics<span>The main questions of Western philosophy of art from Plato to Danto, read with the critics who widened them, taught in the same term as Theories of art across the world.</span></li>
+    <li>Theories of art across the world<span>Ideas about art and beauty from India, China, Japan, the Islamic world, Africa, the Americas, Australia and Aotearoa, read as theory in their own terms.</span></li>
+    <li>Arts of East Asia: China, Korea, Japan and Mongolia to 1900<span>China, Korea, Japan and Mongolia in depth, from Neolithic jade, Jomon dogu and Buddhist caves to literati painting, the Qing court and the Shanghai School, Joseon painting and Rinpa, with women painters, Zanabazar and the Ainu and Ryukyu.</span></li>
+    <li>Metals, jewellery and enamel<span>Metal as a medium across cultures: bronze, gold, inlay, enamel, coins, medals and gems, silver and iron, and jewellery as art.</span></li>
+    <li>Arts of Eastern Europe, Russia, Ukraine and the Caucasus<span>Eastern and Central Europe, Russia, Ukraine, Armenia and Georgia from Neolithic painted pottery to icons, frescoes, wooden churches, the academies and living folk arts, each place read on its own terms.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 2: Autumn 2</h3>
+  <ul class="mods">
+    <li>How art history is written<span>Where the methods of art history came from and who they served: lives of painters, style, connoisseurship, iconology, the survey book, visual culture and the debate about a global art history.</span></li>
+    <li>Arts of Africa and the African diaspora<span>Art across the continent, from rock art to court arts and contemporary art, and the arts of the African diaspora in the Americas.</span></li>
+    <li>European and Byzantine art from late antiquity to 1900<span>A depth module on European and Byzantine art from the catacombs and the early medieval book to Symbolism, like the regional modules for other parts of the world.</span></li>
+    <li>Ceramics: clay, fire and the vessel<span>Clay across the world: what clay bodies, glazes and firing are, the great ceramic traditions of East Asia, the Islamic world, Europe, the Americas, Africa and South and Southeast Asia, studio pottery, and clay as sculpture and idea.</span></li>
+    <li>Sound art and listening<span>Sound and listening as the material of art, from noise and tape to soundscape, room, sculpture, radio, land and deaf sound art.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 3: Spring 1</h3>
+  <ul class="mods">
+    <li>Global modernisms, 1870 to 1960<span>Modern art from about 1870 to 1960, told as many modernisms in many cities that knew each other.</span></li>
+    <li>Who counts as an artist: the canon and identity<span>How the canon was built and who it left out: women, amateurs, the self-taught and disabled artists, Black and diaspora artists, Asian American artists, Indigenous artists and the law, Roma artists, queer histories and the working class, and artists who use identity itself as material.</span></li>
+    <li>Arts of the Islamic world<span>The arts of the Islamic world from the Umayyads, Abbasids, Fatimids and Mamluks to modern art, from Spain to China, with the label itself as a question.</span></li>
+    <li>Textiles and fibre<span>Cloth as a medium across cultures: the loom, weaving, carpets and felt, knitting, lace and looping, dye and resist, needlework, tapestry, quilts and fibre art.</span></li>
+    <li>Art, science and technology: kinetic, cybernetic and living art<span>Where art met science and engineering, from automata and kinetic art to the art-and-technology labs, cybernetics and living art.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 4: Spring 2</h3>
+  <ul class="mods">
+    <li>Critical theory I: modernism, the image and the author<span>The twentieth-century theories of art and the image that later theory answers, read one essay or idea at a time.</span></li>
+    <li>The genres: history, portrait, landscape and everyday life<span>How subjects were ranked and painted: history painting, the portrait, landscape, animals and flowers, everyday life, the city view, the nude and erotic art, across traditions.</span></li>
+    <li>Arts of South Asia, the Himalaya and Southeast Asia<span>South Asia, the Himalaya and Southeast Asia from rock shelters and the Indus cities to court painting, art under colonial rule, and modern and contemporary art.</span></li>
+    <li>Printmaking II: stone, stencil, screen and the multiple<span>Lithography, stencil, screenprint and the photo-print, the print workshop, the single print and the multiple, across the world.</span></li>
+    <li>Typography and type design across scripts<span>The printed and digital letter: movable type, the book faces, modernism, the page, type for many scripts and type on the screen.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 5: Summer 1</h3>
+  <ul class="mods">
+    <li>Illustration: pictures for words and knowledge<span>The picture made for a text or to explain the world: natural history, the illustrated press, caricature, the illustrated book, the picture book and concept art.</span></li>
+    <li>Indigenous arts of the Americas<span>Art of the many peoples of the Americas, from the first rock art to living artists, each people named by its own name where it is known.</span></li>
+    <li>Arts of Oceania<span>Aboriginal Australia, Melanesia, Micronesia and Polynesia from Lapita and rock art to living artists, read first through the region&#x27;s own voices.</span></li>
+    <li>Photography II: the photograph as idea<span>What artists have done with the photograph as an idea: reading, the cut, the document, the series, the book, the stage, fashion, the found image and the archive, from many centres.</span></li>
+    <li>Painting II: the painted image<span>The main positions painting has taken, from tone and plein air to the literati brush, the painted interior, abstraction, gesture, painting off the wall and painting after the photograph.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 6: Summer 2</h3>
+  <ul class="mods">
+    <li>Conceptual art and conceptualisms: the idea as the work<span>Art in which an idea, instruction, text or system is the work, studied as a movement with many centres.</span></li>
+    <li>Arts of Latin America and the Caribbean from 1500<span>Art made in Latin America and the Caribbean after the conquest: viceregal painting and sculpture, the Manila galleon trade, the schools of Cuzco, Quito and Minas Gerais, the new nations, Mexican muralism, Haiti, Caribbean modernism and Chicano art.</span></li>
+    <li>Architecture and space<span>Buildings, rooms, gardens and cities as visual art across the world: rules, light, vernacular building, gardens, drawings, the designed room, the body in space and artists who work on buildings.</span></li>
+    <li>Drawing III: drawing expanded<span>Drawing beyond the pencil: the line as body, light, script, diagram, thread, witness, trace and rule.</span></li>
+    <li>Generative art: rules, systems and code<span>Art made by a rule or system and the outputs it yields, from pattern read as algorithm to early computer art, emergence, creative coding, shaders, live coding and long-form editions.</span></li>
+    <li>Theatre and scenography: the stage picture across the world<span>The stage as a place where artists make images from space, light, bodies and time, from the Natyashastra playhouse and the Noh stage to the theatre of images.</span></li>
+  </ul></div>
+</section>
+<section class="year" id="year-3">
+  <p class="eyebrow">Year 3</p>
+  <h2><a href="year-3/">Expanded practice</a></h2>
+  <p class="muted">335 lessons. <a href="year-3/">Read every topic of year 3</a>.</p>
+  <div class="term"><h3>Term 1: Autumn 1</h3>
+  <ul class="mods">
+    <li>Performance and live art: the body, the action, the event and the score<span>The history of live action and the event score around the world, and the question of documentation.</span></li>
+    <li>Critical theory II: gender, race, empire, ecology and the network<span>Feminist, queer, trans, Black, postcolonial, decolonial, Indigenous, disability, ecological and network theory, with thinkers from many regions.</span></li>
+    <li>Dance, movement and the moving body<span>Dance as a visual art and a meeting place for visual artists: the dancing figure, design for dance, notation, the avant-garde body, world traditions and dance in the museum.</span></li>
+    <li>Sculpture II: the object after 1960<span>Sculpture from Minimalism to the present: the specific object, process, Arte Povera, Mono-ha, the commodity as sculpture, the returning figure, everyday materials and public sculpture.</span></li>
+    <li>Animation III: the computed frame<span>Animation made with computers, from analogue machines and the first computer films to digital ink and paint, the 3D character, the web cartoon and motion capture.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 2: Autumn 2</h3>
+  <ul class="mods">
+    <li>Video art and the moving-image installation<span>The electronic signal, the TV set, broadcast, the cheap camera and the multi-screen installation, across the world.</span></li>
+    <li>Installation, environment and site<span>Installation as a medium from the first environments to the large commission, with the white cube, theatricality and site specificity as its arguments.</span></li>
+    <li>Land, environmental and ecological art<span>Land as material, site and subject, from ancient earth figures and earthworks to walking, repair, Indigenous claims to land, art in the climate crisis and the expanded field.</span></li>
+    <li>Ritual, sacred and devotional art<span>Art made for worship and ritual across faiths, how it is used, consecrated, renewed and undone, and who may see it.</span></li>
+    <li>Paper and the book<span>Paper as a world material and the book as a made object: sheet, palm leaf, manuscript, binding, painter&#x27;s book, artist&#x27;s book, cut paper and pulp.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 3: Spring 1</h3>
+  <ul class="mods">
+    <li>Wood and lacquer<span>Carving, inlay and joinery in wood across the world, with the lacquer arts of Asia and the Americas and their travels to Europe.</span></li>
+    <li>Net art and the internet as medium<span>Art made on and about networks, from telematic art and 1990s net.art to cyberfeminism, tactical media, post-internet art and the work of keeping it alive.</span></li>
+    <li>Art since 1960: from Pop to the global contemporary<span>The movements and centres of art from Neo-Dada and Pop to the present, from Europe, North America and Japan to China, Eastern Europe, the Arab world and Latin America, ending with the biennials of the 2020s.</span></li>
+    <li>Masks, puppets and masquerade<span>The mask and the puppet as sculpture made for movement, across the world&#x27;s traditions and in modern and contemporary art.</span></li>
+    <li>Experimental and artists&#x27; film<span>Film made by artists outside the film industry around the world: film as material, vision, diary, structure, projected event and argument.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 4: Spring 2</h3>
+  <ul class="mods">
+    <li>Interactive art: participation, feedback and physical computing<span>Art that responds to the viewer: responsive rooms, the body and the camera as input, physical computing, wearables, telepresence and the critique of interactivity.</span></li>
+    <li>Cinema as an art: the frame, the cut and world film<span>Film as a visual art: montage, design, the frame, light and colour, the new waves, the cinemas of the world and the main ideas of film.</span></li>
+    <li>Graphic design: posters, pages and public images<span>Words and pictures made for the public, from the poster of the 1890s to the present and the shop window, across Europe, Asia, Africa and the Americas.</span></li>
+    <li>Glass, stained glass and mosaic across the world<span>Glass and mosaic from Mesopotamia and Egypt to studio glass, the stained-glass window, the glass bead, painting behind glass, mirror mosaic and modern mosaic.</span></li>
+    <li>Poetry and the visual word<span>Poems made to be seen and art made of words across the world, from shaped poems and haiga to concrete poetry, text art and poems on screens.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 5: Summer 1</h3>
+  <ul class="mods">
+    <li>Game art and play<span>Games and play as art, from ancient game boards and Fluxus chess sets to artist mods, personal games, games as argument and the game engine as medium.</span></li>
+    <li>Comics and sequential art<span>The grammar of panel, gutter and page, and comics traditions from picture stories to manga, bande dessinee, the graphic novel and the webtoon.</span></li>
+    <li>Dress, fashion and costume across the world<span>Clothing as an art across cultures: why people dress, world dress and its designers, couture and the runway, the street, stage and screen, and artists who make clothing.</span></li>
+    <li>Photographic processes and the edges of photography<span>The material history of the photograph and its edge crafts, from salt prints and the daguerreotype to colour, the camera-less image, the instant print and the image in depth.</span></li>
+    <li>Pixel art and low-resolution images<span>Pixel art as a tradition with its own makers and communities, the hardware rules behind it, pictures made of characters, and pictures made from very few squares, on screens and off them.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 6: Summer 2</h3>
+  <ul class="mods">
+    <li>Glitch, noise and error<span>Error and breakdown in signals, files, machines and fired materials as a medium, from kiln accidents and broken television signals to glitch feminism.</span></li>
+    <li>Digital form: modelling, rendering, scanning and printing<span>The three-dimensional digital object: the model, the rendered image, the scan and the print, and the questions of copy and ownership they raise for art and heritage.</span></li>
+    <li>Bead, feather, basket, flower, scent and the ephemeral<span>Art made from beads, quills, feathers, plant fibre, hair, flowers, living plants, food, scent, ice, wax and shell, much of it by women and Indigenous makers and much of it made to last a day.</span></li>
+    <li>Street art, graffiti and the mural<span>Art on public walls, trains and streets, from Pompeii to subway writing, community murals, stencils, protest walls, pixação and the law.</span></li>
+    <li>Art criticism and writing about art<span>How people have judged and written about art in public, from the Salon review to the internet, and the forms that writing takes.</span></li>
+  </ul></div>
+</section>
+<section class="year" id="year-4">
+  <p class="eyebrow">Year 4</p>
+  <h2><a href="year-4/">Synthesis and the degree show</a></h2>
+  <p class="muted">281 lessons. <a href="year-4/">Read every topic of year 4</a>.</p>
+  <div class="term"><h3>Term 1: Autumn 1</h3>
+  <ul class="mods">
+    <li>Histories of the image: presence, power and iconoclasm<span>What images have been and done across the world, as presences, likenesses, copies and targets, before and beside the idea of art.</span></li>
+    <li>Museums, collections and cultural heritage<span>Where art is kept, who owns it, how it is cared for and how it survives, from the cabinet of curiosities to restitution and world heritage.</span></li>
+    <li>Folk and vernacular art<span>Art learned inside shared traditions from family and community, old and new, rural and commercial, and the history of the label that kept it out of the canon.</span></li>
+    <li>Light art: fire, lamp, sun, tube and beam<span>Light as the material of the work, from flame, lamps and buildings aimed at the sun to colour organs, neon, fluorescent tubes, light shows, fog, shadow and public projection.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 2: Autumn 2</h3>
+  <ul class="mods">
+    <li>Outsider, self-taught and visionary art<span>Art by people outside art schools and outside any shared tradition, the labels given to it, and the arguments about them.</span></li>
+    <li>Drawing machines: automata, plotters and robots<span>Marks made by mechanisms, from drawing aids and automata to artists&#x27; machines, the plotter, AARON and robots, and the question of who the author is.</span></li>
+    <li>Virtual, augmented and immersive art<span>Art that surrounds the body, from painted rooms to the head-mounted display, the CAVE, virtual worlds, augmented reality and the immersive room.</span></li>
+    <li>The art world: patrons, markets and institutions<span>Who pays for art, who judges it and how it gets its value, across the world and through history.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 3: Spring 1</h3>
+  <ul class="mods">
+    <li>Music and the image<span>How image makers across the world have pictured music, written it down, decorated its instruments, borrowed its structures and made images for it.</span></li>
+    <li>Maps, diagrams and data as art<span>Maps, charts and diagrams as images from many cultures, and artists who make art from information and question who collects it.</span></li>
+    <li>Everyday objects: furniture, utensils, products and toys<span>The made things of daily life as art, from the stool and the tea utensil to the factory product, the toy, artists&#x27; furniture, radical design and repair, across the world.</span></li>
+    <li>AI and machine art<span>Systems that learn from data and the art made with and about them, with the questions of authorship, bias, consent and copyright they raise.</span></li>
+    <li>Tattoo, body marking and body painting<span>The skin as a surface for art across history and the world, its masters and lineages, and who may wear or copy a design with family or sacred meaning.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 4: Spring 2</h3>
+  <ul class="mods">
+    <li>The loop, duration and time as material<span>Time as the material of the work across media and traditions: the cycle, the loop, real and slow time, counting and works meant to last centuries.</span></li>
+    <li>Literature and the image: ekphrasis, the illustrated text and the story<span>How pictures and written texts answer each other: writing that looks at art, pictures made from texts, and books where word and image share the page.</span></li>
+    <li>Circulating images: mail art, zines and memes<span>Art made to travel by post, photocopier and network, where copying, sharing and anonymous authorship are part of the work.</span></li>
+    <li>Disability, access and art<span>Disability arts, disabled artists and Deaf culture, the body that changes how art is made, and access as a material of the work.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 5: Summer 1</h3>
+  <ul class="mods">
+    <li>Social practice, participation and community art<span>Art whose material is people and the social process, from community arts to relational aesthetics, arte util, collectives and the ethics of place.</span></li>
+    <li>Art, politics and the public<span>Art for the state, against it, for memory and in shared space across the world, and who the public is.</span></li>
+    <li>Exhibitions and curating: how art has been shown around the world<span>How art has been shown and who decided, from the tokonoma and the album to the Salon, the designed gallery, colonial display, the biennials, pan-African festivals and Indigenous-led shows.</span></li>
+    <li>Art, law and ethics<span>Copyright, moral rights, appropriation, Indigenous cultural rights, cultural property, censorship, funding and harm, through real cases from many countries.</span></li>
+    <li>The total work of art<span>What happens when the arts are joined into one experience, and who that is for, from Bayreuth and the tea gathering to the rally ground and the multimedia pavilion.</span></li>
+  </ul></div>
+  <div class="term"><h3>Term 6: Summer 2</h3>
+  <ul class="mods">
+    <li>What counts as art: boundaries and who decides<span>Hard cases that test where art begins and ends: objects the eye cannot tell apart, court rulings, museum display, things chosen and not made, scientific specimens, art dissolved into life or into absence, forgery, authors who are not human, kitsch and hoaxes. Who decides runs through every case, and the module ends on what counts as contemporary art now.</span></li>
+    <li>Artists&#x27; words: statements, manifestos, letters and research<span>The artist&#x27;s own voice as a primary source: statements, treatises, letters, manifestos, essays, interviews and research methods.</span></li>
+    <li>Reflective practice and the body of work<span>How a body of work forms, changes and ends over a working life: early work, reflection, doubt, revision, series, turning points, destruction, the record and late style.</span></li>
+    <li>Collaboration, collectives and shared authorship<span>Who made the work and who gets the credit, from the workshop, the family and the fabricator to duos, groups, collectives, communities and the crowd.</span></li>
+    <li>Professional practice: the working artist and the degree show<span>How artists in different places and traditions earn a living, show, document, fund, sell and protect their work, ending with the degree show as a public debut.</span></li>
+  </ul></div>
+</section>
+</div>
+<footer>Part of Émile's site. The programme was written in December 2026 and can change.</footer>
+</body>
+</html>

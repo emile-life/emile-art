@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About Émile</title>
+<meta name="description" content="Émile in one minute: the experiment, the machinery and the references behind it.">
+<style>
+/* Same wall as the gallery: short sections, each led by a picture, so the page reads in a minute. */
+:root{
+  --wall:#f1f2ef; --ink:#15171a; --muted:#5b6169; --rule:#d3d6da; --panel:#fbfbf9; --accent:#1f5fc4;
+  --nature:#2c55c8; --men:#a0610b; --things:#0e7a5c; --warn:#b03160;
+  --nature-t:#e3e9fb; --men-t:#f7ecd7; --things-t:#dbf0e7; --warn-t:#f8e1e9;
+  --glass:#000; --dot:#dcebff; --bezel:#24272c;
+  --display:"Avenir Next","Avenir","Helvetica Neue",system-ui,sans-serif;
+  --body:"Iowan Old Style","Palatino","Georgia",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --wall:#0f1114; --ink:#e7e9ec; --muted:#99a0a9; --rule:#2a2f36; --panel:#161a1f; --accent:#8db6ff;
+  --nature:#93abff; --men:#e8b45c; --things:#55c7a5; --warn:#f08aac;
+  --nature-t:#1c2446; --men-t:#33270f; --things-t:#0f2e26; --warn-t:#3a1826; --bezel:#30343a; color-scheme:dark}}
+:root[data-theme="dark"]{--wall:#0f1114; --ink:#e7e9ec; --muted:#99a0a9; --rule:#2a2f36; --panel:#161a1f; --accent:#8db6ff;
+  --nature:#93abff; --men:#e8b45c; --things:#55c7a5; --warn:#f08aac;
+  --nature-t:#1c2446; --men-t:#33270f; --things-t:#0f2e26; --warn-t:#3a1826; --bezel:#30343a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.6 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--wall)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--wall);border-bottom:1px solid var(--rule)}
+.bar .in{max-width:920px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-block:12px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));font:500 14px var(--display)}
+.bar a{color:var(--muted);text-decoration:none}
+.bar a:hover,.bar a:focus-visible{color:var(--ink)}
+.bar .home{color:var(--ink);font-weight:600;margin-right:auto}
+.wrap{max-width:920px;margin:0 auto;padding-block:40px 96px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section{padding-top:24px;margin-top:64px;border-top:1px solid var(--rule)}
+section:first-of-type{border-top:0;margin-top:0}
+h1{font:600 clamp(2.2rem,6vw,3.4rem)/1.05 var(--display);letter-spacing:-.02em;margin:0 0 12px}
+h2{font:600 1.75rem/1.15 var(--display);margin:0 0 10px}
+h3{font:600 1.05rem var(--display);margin:0 0 4px}
+.eyebrow{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 8px}
+.lead{font:500 clamp(1.15rem,2.4vw,1.35rem)/1.45 var(--display);margin:0 0 22px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+figure{margin:18px 0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px}
+figure .scroll{overflow-x:auto}
+figure svg{display:block;width:100%;min-width:600px;height:auto;font-family:var(--display);font-size:13px;color:var(--ink)}
+figcaption{color:var(--muted);font:14px var(--display);padding:10px 2px 0}
+svg text{fill:currentColor}
+svg .t{font-weight:600;font-size:14px}
+svg .s{fill:var(--muted);font-size:12px}
+svg .l{fill:var(--muted);font:11px var(--mono)}
+svg .box{fill:var(--wall);stroke:currentColor;stroke-width:1.2}
+svg .w{stroke:currentColor;stroke-width:1.4;fill:none}
+svg .fn{fill:var(--nature-t);stroke:var(--nature)}
+svg .fm{fill:var(--men-t);stroke:var(--men)}
+svg .ft{fill:var(--things-t);stroke:var(--things)}
+svg .fw{fill:var(--warn-t);stroke:var(--warn)}
+svg .dash{stroke-dasharray:5 4}
+svg .scr{fill:#000}
+svg .px{fill:#dcebff}
+.grid{display:grid;gap:12px;margin:14px 0}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:760px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;min-width:0}
+.card p{margin:0;font-size:15px;line-height:1.5}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:15px;line-height:1.5}
+.tag{display:inline-block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.07em;padding:2px 7px;border-radius:4px;margin-bottom:8px}
+.c-n{background:var(--nature-t);border-color:color-mix(in srgb,var(--nature) 35%,transparent)} .c-n .tag{background:var(--nature);color:var(--wall)}
+.c-m{background:var(--men-t);border-color:color-mix(in srgb,var(--men) 35%,transparent)} .c-m .tag{background:var(--men);color:var(--wall)}
+.c-t{background:var(--things-t);border-color:color-mix(in srgb,var(--things) 35%,transparent)} .c-t .tag{background:var(--things);color:var(--wall)}
+.num{font:600 2rem/1 var(--display);color:var(--muted);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:500 14px var(--display);border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:4px 12px}
+.chip small{font:11px var(--mono);color:var(--muted);margin-left:6px;text-transform:uppercase;letter-spacing:.05em}
+.chip.ai{border-color:color-mix(in srgb,var(--warn) 45%,var(--rule))}
+.chip.ai small{color:var(--warn)}
+.steps{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;counter-reset:s}
+@media (max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font:14px/1.4 var(--display)}
+.steps li::before{content:counter(s);display:block;font:600 12px var(--mono);color:var(--accent);margin-bottom:4px}
+.refbox{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 16px}
+.refbox>summary{cursor:pointer;font:600 15px var(--display)}
+.refctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.refctl input{flex:1 1 220px;font:15px var(--display);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;min-width:0}
+.refctl button{font:500 13px var(--display);color:var(--muted);background:var(--panel);border:1px solid var(--rule);border-radius:999px;padding:4px 11px;cursor:pointer}
+.refctl button[aria-pressed="true"]{color:var(--wall);background:var(--ink);border-color:var(--ink)}
+#count{font:12px var(--mono);color:var(--muted);margin:4px 0 8px}
+.ref{padding:12px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.5}
+.ref a{font:600 15px var(--display)}
+.ref .meta{color:var(--muted);font:13px var(--display);margin:2px 0}
+.ref p{margin:4px 0 0}
+.ref details{margin-top:4px;color:var(--muted)}
+.ref summary{cursor:pointer;font:12px var(--mono)}
+footer{margin-top:72px;color:var(--muted);font:14px var(--display)}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="About Émile">
+  <div class="in">
+    <a class="home" href="../">Émile, the gallery</a>
+    <a href="#minute">In one minute</a>
+    <a href="#experiment">The experiment</a>
+    <a href="#machinery">The machinery</a>
+    <a href="#references">References</a>
+    <a href="../day/">A day in detail</a>
+    <a href="../curriculum/">The curriculum</a>
+  </div>
+</nav>
+<div class="wrap">
+
+<section id="minute">
+  <p class="eyebrow">In one minute</p>
+  <h1>One AI, one life, one painting a day</h1>
+  <p class="lead">Émile is an AI agent that lives one real day at a time and never forgets. Each day it makes one painting, and each night it sleeps on what it learned.</p>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 760 300" role="img" aria-label="One day on a line. The day: start, morning lesson, lab, homework where the piece is made, end of day where it is published. The night: sleep, memory, keep, then the journal. A failed check undoes the whole night.">
+      <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <line x1="20" x2="740" y1="120" y2="120" stroke="var(--rule)" stroke-width="3"/>
+      <rect class="fm" x="20" y="20" width="430" height="22" rx="6"/><text class="t" x="235" y="36" text-anchor="middle">THE DAY</text>
+      <rect class="fn" x="460" y="20" width="280" height="22" rx="6"/><text class="t" x="600" y="36" text-anchor="middle">THE NIGHT</text>
+      <circle class="box" cx="40" cy="120" r="15"/><text class="t" x="40" y="125" text-anchor="middle">0</text>
+      <text class="t" x="40" y="90" text-anchor="middle">Start</text>
+      <text class="s" x="40" y="160" text-anchor="middle">repairs the</text><text class="s" x="40" y="176" text-anchor="middle">last day</text>
+      <circle class="fm" cx="125" cy="120" r="15"/><text class="t" x="125" y="125" text-anchor="middle">1</text>
+      <text class="t" x="125" y="90" text-anchor="middle">Morning</text>
+      <text class="s" x="125" y="160" text-anchor="middle">lesson,</text><text class="s" x="125" y="176" text-anchor="middle">web search</text>
+      <circle class="fm" cx="210" cy="120" r="15"/><text class="t" x="210" y="125" text-anchor="middle">2</text>
+      <text class="t" x="210" y="90" text-anchor="middle">Lab</text>
+      <text class="s" x="210" y="160" text-anchor="middle">the screen,</text><text class="s" x="210" y="176" text-anchor="middle">web search</text>
+      <circle class="fm" cx="300" cy="120" r="15"/><text class="t" x="300" y="125" text-anchor="middle">3</text>
+      <text class="t" x="300" y="90" text-anchor="middle">Homework</text>
+      <text class="s" x="300" y="160" text-anchor="middle">the piece,</text><text class="s" x="300" y="176" text-anchor="middle">up to 3 replies</text>
+      <circle class="box" cx="390" cy="120" r="15"/><text class="t" x="390" y="125" text-anchor="middle">4</text>
+      <text class="t" x="390" y="90" text-anchor="middle">End of day</text>
+      <text class="s" x="390" y="160" text-anchor="middle">publish to</text><text class="s" x="390" y="176" text-anchor="middle">site and Pablo</text>
+      <circle class="fn" cx="490" cy="120" r="15"/><text class="t" x="490" y="125" text-anchor="middle">5</text>
+      <text class="t" x="490" y="90" text-anchor="middle">Sleep</text>
+      <text class="s" x="490" y="160" text-anchor="middle">revise the</text><text class="s" x="490" y="176" text-anchor="middle">playbook</text>
+      <circle class="ft" cx="575" cy="120" r="15"/><text class="t" x="575" y="125" text-anchor="middle">6</text>
+      <text class="t" x="575" y="90" text-anchor="middle">Memory</text>
+      <text class="s" x="575" y="160" text-anchor="middle">takes in</text><text class="s" x="575" y="176" text-anchor="middle">the day</text>
+      <circle class="box" cx="655" cy="120" r="15"/><text class="t" x="655" y="125" text-anchor="middle">7</text>
+      <text class="t" x="655" y="90" text-anchor="middle">Keep</text>
+      <text class="s" x="655" y="160" text-anchor="middle">check,</text><text class="s" x="655" y="176" text-anchor="middle">snapshot</text>
+      <circle class="box" cx="725" cy="120" r="12"/><text class="t" x="725" y="125" text-anchor="middle">8</text>
+      <text class="t" x="725" y="90" text-anchor="middle">Journal</text>
+      <text class="s" x="725" y="160" text-anchor="middle">the day’s</text><text class="s" x="725" y="176" text-anchor="middle">record</text>
+      <path d="M655 190C640 265 520 265 495 200" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a1)"/>
+      <text class="s" x="575" y="282" text-anchor="middle" style="fill:var(--warn)">a failed check undoes the whole night</text>
+      <text class="s" x="215" y="232" text-anchor="middle">each block: remember first, then think, then write it in the diary</text>
+      <text class="s" x="215" y="250" text-anchor="middle">a spending cap that is reached ends the day before its night</text>
+    </svg>
+    </div>
+    <figcaption>One loop is one real day, starting at 08:00. The piece, the memory and the snapshot run every day now. The morning lesson, the lab and sleep are built and being tried out. Once a month Émile also takes the same check-up as a model with no memory. <a href="../day/">A day in detail</a>.</figcaption>
+  </figure>
+</section>
+
+<section id="experiment">
+  <p class="eyebrow">The experiment</p>
+  <h2>Can a character grow out of one life?</h2>
+  <p>We based the experiment on Rousseau's <i>Émile, or On Education</i> (1762). In the book a tutor raises a boy named Émile, letting him learn from experience rather than from lessons, because, as Rousseau saw it, we are formed by nature, by the people around us, and by the things that happen to us.</p>
+  <p>Our Émile is raised the same way: one AI with a real life, and nobody telling it what to like or how to paint. The question is who it becomes.</p>
+  <h3 style="margin-top:26px">The sixteen drawing tests</h3>
+  <p class="muted">This is how we measure Émile's growth and personality. Every month Émile, and the same AI with no memory, each paint these sixteen subjects, with nothing said about how. The gap between the two, month after month, is what Émile's life has changed.</p>
+  <div class="chips" id="subjects"></div>
+</section>
+
+<section id="machinery">
+  <p class="eyebrow">The machinery</p>
+  <h2>Small parts, each swappable</h2>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 760 330" role="img" aria-label="A small runtime holds the clock, the diary and the limits. It calls a language model that can be swapped, keeps a memory graph that is snapshotted each night, and drives the modules: reading, the Pablo medium with its locked sandbox, and publishing to the website and to Pablo.">
+      <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="fn" x="20" y="20" width="220" height="62" rx="8"/>
+      <text class="t" x="130" y="46" text-anchor="middle">Language model</text>
+      <text class="s" x="130" y="66" text-anchor="middle">thinks; can be swapped</text>
+      <rect class="ft" x="520" y="20" width="220" height="62" rx="8"/>
+      <text class="t" x="630" y="46" text-anchor="middle">Memory graph</text>
+      <text class="s" x="630" y="66" text-anchor="middle">Cognee, snapshotted each night</text>
+      <rect class="box" x="230" y="110" width="300" height="82" rx="10"/>
+      <text class="t" x="380" y="138" text-anchor="middle">Runtime, always on</text>
+      <text class="s" x="380" y="160" text-anchor="middle">clock · diary · spending limits</text>
+      <text class="s" x="380" y="178" text-anchor="middle">the diary is the record of truth</text>
+      <path class="w" d="M130 82V150H228" marker-end="url(#a3)" marker-start="url(#a3)"/>
+      <path class="w" d="M630 82V150H532" marker-end="url(#a3)" marker-start="url(#a3)"/>
+      <path class="w" d="M300 192V228M380 192V228M460 192V228"/>
+      <path class="w" d="M120 228H640M120 228V244M380 228V244M640 228V244"/>
+      <rect class="box" x="40" y="246" width="160" height="66" rx="8"/>
+      <text class="t" x="120" y="272" text-anchor="middle">Reading</text>
+      <text class="s" x="120" y="292" text-anchor="middle">books, news</text>
+      <rect class="fm" x="300" y="246" width="160" height="66" rx="8"/>
+      <text class="t" x="380" y="272" text-anchor="middle">Pablo medium</text>
+      <text class="s" x="380" y="292" text-anchor="middle">locked sandbox, eyes</text>
+      <rect class="box" x="560" y="246" width="160" height="66" rx="8"/>
+      <text class="t" x="640" y="272" text-anchor="middle">Publishing</text>
+      <text class="s" x="640" y="292" text-anchor="middle">website and Pablo</text>
+    </svg>
+    </div>
+    <figcaption>The runtime is the only part that must stay alive. The model and the modules can be swapped without losing Émile's memory.</figcaption>
+  </figure>
+  <h3>A piece, step by step</h3>
+  <ol class="steps">
+    <li>Émile writes a small program that sets dots</li>
+    <li>It runs in a locked box: no network, no files</li>
+    <li>Émile sees its frames as a picture</li>
+    <li>It may revise the program once or twice</li>
+    <li>It writes a title and a wall label</li>
+    <li>The piece goes to this site and to Pablo</li>
+  </ol>
+  <div class="grid g4">
+    <div class="card"><div class="num">128×64</div><p>dots on Pablo's screen, each on or off</p></div>
+    <div class="card"><div class="num">60</div><p>frames at most in one animation</p></div>
+    <div class="card"><div class="num">1</div><p>piece a day, every day kept</p></div>
+    <div class="card"><div class="num">0</div><p>drawing tools given: it writes its own</p></div>
+  </div>
+  
+</section>
+
+<section id="references">
+  <p class="eyebrow">References</p>
+  <h2>What this builds on</h2>
+  <details class="refbox" id="refbox">
+    <summary>Show the references</summary>
+    <p class="muted" style="margin-top:12px">Research and art the project stands on: memory and sleep, personality, robot painting, creativity and long-lived agents.</p>
+    <div class="refctl">
+      <input id="q" type="search" placeholder="Search titles, authors, notes" aria-label="Search references">
+    </div>
+    <div class="refctl" id="themes" role="group" aria-label="Themes"></div>
+    <div id="count">Loading the references.</div>
+    <div id="list"></div>
+  </details>
+</section>
+
+<footer><a href="../">Back to the gallery</a></footer>
+</div>
+<script>
+(() => {
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const subjects = [["Joy","feeling"],["Fear","feeling"],["Time passing","idea"],["A memory","idea"],["The horizon","nature"],["Weather","nature"],["Yourself","portrait"],["Someone else","portrait"],["What you can see but cannot yet make","the artist"],["Something that cannot be said","culture"],["One among many","contemporary"],["Alone and together","contemporary"],["The off switch","AI"],["The last invention","AI"],["The singularity","AI"],["Is anyone in there?","AI"]];
+  const box = document.getElementById("subjects");
+  for (const [s, f] of subjects) { const c = el("span", "chip" + (f === "AI" ? " ai" : ""), s); c.append(el("small", null, f)); box.append(c); }
+
+  const list = document.getElementById("list"), count = document.getElementById("count"), q = document.getElementById("q"), themes = document.getElementById("themes");
+  let all = [], theme = "";
+  function draw() {
+    const needle = q.value.trim().toLowerCase();
+    const hit = all.filter(r => (!theme || r.g === theme) && (!needle || [r.t, r.a, r.r, r.v, r.y].join(" ").toLowerCase().includes(needle)));
+    count.textContent = hit.length + " of " + all.length;
+    list.replaceChildren(...hit.map(r => {
+      const d = el("div", "ref");
+      if (/^https?:\/\//.test(r.u)) { const a = el("a", null, r.t); a.href = r.u; a.rel = "noopener"; a.target = "_blank"; d.append(a); } else d.append(el("strong", null, r.t));
+      d.append(el("div", "meta", [r.a, r.y, r.v].filter(Boolean).join(" · ")));
+      if (r.r) { const w = el("details"); w.append(el("summary", null, "why it matters here"), el("p", null, r.r)); d.append(w); }
+      return d;
+    }));
+  }
+  let loaded = false;
+  document.getElementById("refbox").addEventListener("toggle", e => {
+    if (!e.target.open || loaded) return; loaded = true;
+  fetch("references.json").then(r => r.json()).then(data => {
+    all = data.map(r => (r.g === "Seed references not covered above" ? { ...r, g: "Other" } : r));
+    const names = [...new Set(all.map(r => r.g))];
+    const mk = (label, value) => { const b = el("button", null, label); b.type = "button"; b.setAttribute("aria-pressed", String(value === theme)); b.onclick = () => { theme = value; [...themes.children].forEach(x => x.setAttribute("aria-pressed", String(x === b))); draw(); }; return b; };
+    themes.append(mk("All", ""), ...names.map(n => mk(n, n)));
+    q.addEventListener("input", draw);
+    draw();
+  }).catch(() => { count.textContent = "The references did not load. Reload the page."; });
+  });
+})();
+</script>
+</body>
+</html>
