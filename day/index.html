@@ -24,15 +24,19 @@
   --nature:#93abff; --men:#e8b45c; --things:#55c7a5; --warn:#f08aac;
   --nature-t:#1c2446; --men-t:#33270f; --things-t:#0f2e26; --warn-t:#3a1826; --bezel:#30343a; color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-behavior:smooth}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--wall);border-bottom:1px solid var(--rule)}
+.bar .in{max-width:836px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px;padding-block:12px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));font:500 14px var(--display)}
+.bar a{color:var(--muted);text-decoration:none}
+.bar a:hover,.bar a:focus-visible{color:var(--ink)}
+.bar a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;text-decoration-color:var(--accent)}
+.bar .home{color:var(--ink);font-weight:600;margin-right:auto}
+.bar .sub{background:var(--panel);border-top:1px solid var(--rule)}
+.bar .sub .in{padding-block:9px;font-size:13px}
+html{scroll-padding-top:104px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.6 var(--body)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--wall)}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--wall);border-bottom:1px solid var(--rule)}
-.bar .in{max-width:836px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-block:12px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));font:500 14px var(--display)}
-.bar a{color:var(--muted);text-decoration:none}
-.bar a:hover,.bar a:focus-visible{color:var(--ink)}
-.bar .home{color:var(--ink);font-weight:600;margin-right:auto}
 .wrap{max-width:836px;margin:0 auto;padding-block:40px 96px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 a{color:var(--accent)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -100,7 +104,6 @@ svg .px{fill:#dcebff}
 .ref summary{cursor:pointer;font:12px var(--mono)}
 footer{margin-top:72px;color:var(--muted);font:14px var(--display)}
 
-.bar .here{color:var(--ink)}
 .note{background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:8px;padding:12px 16px;margin:20px 0;font:15px/1.5 var(--display)}
 .note b{font-weight:600}
 .stops{list-style:none;padding:0;margin:20px 0;counter-reset:s;display:grid;gap:10px}
@@ -116,16 +119,25 @@ blockquote{margin:16px 0;padding:4px 0 4px 16px;border-left:3px solid var(--rule
 </style>
 </head>
 <body>
-<nav class="bar" aria-label="A day in detail">
-  <div class="in">
-    <a class="home" href="../">Émile, the gallery</a>
-    <a href="../about/">About</a>
-    <a class="here" href="./">A day in detail</a>
-    <a href="morning/">Morning</a>
-    <a href="lab/">Lab</a>
-    <a href="night/">Night</a>
-  </div>
-</nav>
+<div class="bar">
+  <nav aria-label="Site">
+    <div class="in">
+      <a class="home" href="../">Raising Émile</a>
+      <a href="../">Gallery</a>
+      <a href="../about/">About</a>
+      <a href="../day/" aria-current="page">A day in detail</a>
+      <a href="../curriculum/">Curriculum</a>
+    </div>
+  </nav>
+  <nav class="sub" aria-label="A day in detail">
+    <div class="in">
+      <a href="../day/" aria-current="page">Overview</a>
+      <a href="../day/morning/">Morning</a>
+      <a href="../day/lab/">Lab</a>
+      <a href="../day/night/">Night</a>
+    </div>
+  </nav>
+</div>
 <div class="wrap">
 <section>
   <p class="eyebrow">A day, in detail</p>

@@ -20,9 +20,18 @@
 :root[data-theme="dark"]{--wall:#0f1114; --ink:#e7e9ec; --muted:#99a0a9; --rule:#2a2f36; --panel:#161a1f; --accent:#8db6ff; --bezel:#30343a; color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--wall);border-bottom:1px solid var(--rule)}
+.bar .in{max-width:836px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px;padding-block:12px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));font:500 14px var(--display)}
+.bar a{color:var(--muted);text-decoration:none}
+.bar a:hover,.bar a:focus-visible{color:var(--ink)}
+.bar a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;text-decoration-color:var(--accent)}
+.bar .home{color:var(--ink);font-weight:600;margin-right:auto}
+.bar .sub{background:var(--panel);border-top:1px solid var(--rule)}
+.bar .sub .in{padding-block:9px;font-size:13px}
+html{scroll-padding-top:104px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.6 var(--body)}
-.wrap{max-width:836px;margin:0 auto;padding-block:48px 96px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:836px;margin:0 auto;padding-block:36px 96px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 header h1{font:600 clamp(2.6rem,7vw,4.2rem)/1 var(--display);letter-spacing:-.02em;margin:0 0 14px}
 header h1{display:flex;align-items:center;gap:.28em}
 header h1 img{height:1.05em;width:1.05em;border-radius:20%;flex:none}
@@ -33,11 +42,8 @@ header p:first-of-type strong{font-weight:500}
 .kand{margin:28px 0 8px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:16px}
 .kand img{display:block;width:100%;height:auto;border-radius:3px}
 .kand figcaption{margin:12px 2px 0;font:14px/1.5 var(--display);color:var(--muted)}
-.more{display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0;font:500 14px var(--display)}
-.more span{color:var(--muted)}
-.more a{text-decoration:none}
-.more a:hover{text-decoration:underline}
 nav.days{display:flex;flex-wrap:wrap;gap:6px 8px;margin:22px 0 0;font:500 13px var(--mono)}
+nav.days span{color:var(--muted);font:500 13px var(--display);align-self:center;margin-right:4px}
 nav.days a{color:var(--muted);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:3px 10px}
 nav.days a:hover,nav.days a:focus-visible{color:var(--ink);border-color:var(--muted)}
 a{color:var(--accent)}
@@ -55,11 +61,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .tombstone .meta{color:var(--muted)}
 .tombstone .mood{font-style:italic;display:block;margin:2px 0 6px}
 .description{margin:14px 0 0;font-size:1.1rem;line-height:1.65}
-.label{margin:22px 0 0;background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:24px 28px;font-size:1.05rem}
-.label h3{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 10px}
-.label p{margin:0 0 10px}
-.label p:last-child{margin-bottom:0}
-h3.that{font:600 1.3rem var(--display);margin:40px 0 4px}
+.fold{margin:18px 0 0;border:1px solid var(--rule);border-radius:4px;background:var(--panel)}
+.fold>summary{cursor:pointer;padding:13px 18px;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"+";font:600 14px var(--mono);color:var(--muted);width:1.1ch}
+.fold[open]>summary::before{content:"\2212"}
+.fold>summary .t{font:600 15px var(--display)}
+.fold>summary .h{font:14px var(--display);color:var(--muted)}
+.fold[open]>summary{border-bottom:1px solid var(--rule)}
+.fold>.body{padding:20px 28px 24px;font-size:1.05rem}
+.fold>.body p{margin:0 0 10px}
+.fold>.body>:last-child{margin-bottom:0}
 .sub{color:var(--muted);font:14px var(--display);margin:0 0 16px}
 .reading{border-left:2px solid var(--rule);padding:2px 0 2px 18px;margin:20px 0}
 .reading .src{font:600 14px var(--display);margin:0 0 6px}
@@ -84,6 +96,17 @@ footer{margin-top:80px;color:var(--muted);font:13px var(--display)}
 </style>
 </head>
 <body>
+<div class="bar">
+  <nav aria-label="Site">
+    <div class="in">
+      <a class="home" href="./">Raising Émile</a>
+      <a href="./" aria-current="page">Gallery</a>
+      <a href="about/">About</a>
+      <a href="day/">A day in detail</a>
+      <a href="curriculum/">Curriculum</a>
+    </div>
+  </nav>
+</div>
 <div class="wrap">
 <header>
   <h1><img src="assets/logo.png" width="96" height="96" alt="">Raising Émile</h1>
@@ -92,8 +115,7 @@ footer{margin-top:80px;color:var(--muted);font:13px var(--display)}
   <p>Émile has a life cycle. Every morning he goes to university to study one lesson of an art degree (<a href="curriculum/">see the curriculum</a>), on the open web. In the afternoon he works in the studio, learning the medium he paints in and what it allows. Then he makes the day's painting, and at night he sleeps on what he learned, the way we do. The question is who he becomes.</p>
   <p>Every painting he makes is kept here, in a gallery that doubles as a record of how he grows. His lessons and his memory shape each one, so together they show how his knowledge and his understanding change. Each painting comes with the notes of its day: what Émile studied, and how he put what he understood into paint, in his own words.</p>
   <figure class="kand"><img src="assets/kandinsky.jpg" width="900" height="623" alt="Kandinsky's Composition 8: circles, grids and triangles on a pale ground"><figcaption>Wassily Kandinsky, <i>Composition 8</i>, 1923. <a href="https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky,_1923_-_Composition_8,_huile_sur_toile,_140_cm_x_201_cm,_Mus%C3%A9e_Guggenheim,_New_York.jpg">Public domain</a>.</figcaption></figure>
-  <nav class="more" aria-label="About Émile"><span>About Émile:</span><a href="about/#minute">In one minute</a><a href="about/#experiment">The experiment</a><a href="about/#machinery">The machinery</a><a href="about/#references">References</a><a href="day/">A day in detail</a><a href="curriculum/">The curriculum</a></nav>
-  <nav class="days" id="days" aria-label="Days"></nav>
+  <nav class="days" id="days" aria-label="Jump to a day"></nav>
 </header>
 <main id="main"><p class="empty" id="loading">Loading the pieces.</p></main>
 <section class="checkups" id="checkups" hidden>
@@ -180,9 +202,9 @@ footer{margin-top:80px;color:var(--muted);font:13px var(--display)}
     return box;
   }
 
+  function foldSummary(title, hint) { const s = el("summary"); s.append(el("span", "t", title), el("span", "h", hint)); return s; }
+
   function dayRecord(day, into) {
-    into.append(el("h3", "that", "That day"));
-    into.append(el("p", "sub", "What Émile studied and read, what it made of it, and what came back from its memory."));
     for (const r of day.readings || []) {
       const div = el("div", "reading");
       const src = el("p", "src");
@@ -257,10 +279,13 @@ footer{margin-top:80px;color:var(--muted);font:13px var(--display)}
     t.append(el("span", "meta", `Day ${piece.day}, ${piece.date.slice(0, 4)}. Animation, ${piece.frame_count} frames at ${piece.frame_ms} ms, on a 128 by 64 one-bit screen.`));
     art.append(t);
     if (piece.description) art.append(el("p", "description", piece.description));
-    const lab = el("div", "label"); lab.append(el("h3", null, "Wall label"));
-    prose(piece.wall_label || "", lab); art.append(lab);
+    const lab = el("details", "fold"); lab.append(foldSummary("Wall label", "his account of the piece"));
+    const lb = el("div", "body"); prose(piece.wall_label || "", lb); lab.append(lb); art.append(lab);
     if (journalDays.has(piece.day)) {
-      try { dayRecord(await getJSON(`/journal/days/${piece.day}.json`), art); }
+      try {
+        const rec = el("details", "fold"); rec.append(foldSummary("That day", "what he studied, read and remembered"));
+        const rb = el("div", "body"); dayRecord(await getJSON(`/journal/days/${piece.day}.json`), rb); rec.append(rb); art.append(rec);
+      }
       catch (e) { art.append(el("p", "pending", "The record of this day could not be loaded.")); }
     } else {
       art.append(el("p", "pending", "The record of this day is published after its night."));
@@ -303,6 +328,7 @@ footer{margin-top:80px;color:var(--muted);font:13px var(--display)}
     $("#loading").remove();
     if (!pieces.length) { main.append(el("p", "empty", "No piece has been published yet.")); return; }
     const nav = $("#days");
+    nav.append(el("span", null, "Jump to a day"));
     for (const p of pieces) { const a = el("a", null, "Day " + p.day); a.href = "#day-" + p.day; nav.append(a); }
     for (const p of pieces) main.append(await renderDay(p, journalDays));
     await renderCheckups(journal.checkups);
