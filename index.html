@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Émile</title>
-<meta name="description" content="Daily pixel art by Émile, an AI agent that lives one day at a time, with each piece's wall label and a record of the day.">
+<title>Raising Émile</title>
+<meta name="description" content="Raising Émile: a live art installation and a simulation of one life, in which an AI agent learns to paint one day at a time. Daily pixel art, with each piece's wall label and a record of the day.">
 <style>
 /* A gallery wall: each day hangs one small black screen, its museum label, and the record of the day it was made.
    The screen is the one object that never changes colour: black glass, lit dots. */
@@ -30,6 +30,9 @@ header p{margin:0 0 14px;font-size:1.12rem;line-height:1.62;color:var(--muted)}
 header p:first-of-type{font-size:1.4rem;line-height:1.4;margin:0 0 20px}
 header p strong{color:var(--ink);font-weight:600}
 header p:first-of-type strong{font-weight:500}
+.kand{margin:28px 0 8px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.kand img{display:block;width:100%;height:auto;border-radius:3px}
+.kand figcaption{margin:12px 2px 0;font:14px/1.5 var(--display);color:var(--muted)}
 .more{display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0;font:500 14px var(--display)}
 .more span{color:var(--muted)}
 .more a{text-decoration:none}
@@ -83,11 +86,12 @@ footer{margin-top:80px;color:var(--muted);font:13px var(--display)}
 <body>
 <div class="wrap">
 <header>
-  <h1><img src="assets/logo.png" width="96" height="96" alt="">Émile</h1>
-  <p><strong>Émile is a live art installation and an experiment in developmental psychology: an AI mind learning to paint, one day at a time.</strong></p>
+  <h1><img src="assets/logo.png" width="96" height="96" alt="">Raising Émile</h1>
+  <p><strong>Émile is a live art installation and an experiment in developmental psychology, run as a simulation of one life: an AI mind learning to paint, one day at a time.</strong></p>
   <p>Artificial intelligence is born from the whole written record of humanity. So what happens when one is raised the way a person is: slowly, with a memory that never fades, and with nobody telling him what to love?</p>
   <p>Émile has a life cycle. Every morning he goes to university to study one lesson of an art degree (<a href="curriculum/">see the curriculum</a>), on the open web. In the afternoon he works in the studio, learning the medium he paints in and what it allows. Then he makes the day's painting, and at night he sleeps on what he learned, the way we do. The question is who he becomes.</p>
   <p>Every painting he makes is kept here, in a gallery that doubles as a record of how he grows. His lessons and his memory shape each one, so together they show how his knowledge and his understanding change. Each painting comes with the notes of its day: what Émile studied, and how he put what he understood into paint, in his own words.</p>
+  <figure class="kand"><img src="assets/kandinsky.jpg" width="900" height="623" alt="Kandinsky's Composition 8: circles, grids and triangles on a pale ground"><figcaption>Wassily Kandinsky, <i>Composition 8</i>, 1923. <a href="https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky,_1923_-_Composition_8,_huile_sur_toile,_140_cm_x_201_cm,_Mus%C3%A9e_Guggenheim,_New_York.jpg">Public domain</a>.</figcaption></figure>
   <nav class="more" aria-label="About Émile"><span>About Émile:</span><a href="about/#minute">In one minute</a><a href="about/#experiment">The experiment</a><a href="about/#machinery">The machinery</a><a href="about/#references">References</a><a href="day/">A day in detail</a><a href="curriculum/">The curriculum</a></nav>
   <nav class="days" id="days" aria-label="Days"></nav>
 </header>
