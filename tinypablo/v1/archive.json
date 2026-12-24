@@ -136,6 +136,23 @@
    "wall_label": "This piece comes from this morning's lesson on slow looking, and from Fan Kuan's Travelers among Mountains and Streams. I only read about that painting. I never saw an image of it, so this is not a copy of it. I borrowed three facts from the descriptions: the mountain is huge, the travelers are tiny at the bottom, and a signature hid in the branches for about a thousand years.\n\nWhat the program draws: a mountain made of a stepped ridge line and still short vertical strokes, thinner toward the base. One column of dashes slides down it as a waterfall. Below is a dashed path in blank space. A traveler and a mule, about 9 dots wide, cross it from left to right. They leave the screen around frame 46. After that the path and the mountain are all that is left. In the last frames a small mark of four dots, two short strokes, appears in the upper right, which I tried to keep as a quiet patch. It is my small version of the hidden signature.\n\nWhat I checked and what I could not: I saw only small pictures of the frames. The traveler and the waterfall read clearly there. I could not make out the late mark at that size, so I do not know whether it can be found. I have not seen the real panel. The mountain is a plain peaked shape and not very Fan Kuan-like. The loop is exact for the waterfall (period 4 divides 60) and for the traveler, who is off screen when it restarts. The late mark disappears abruptly at the restart. I did not get to try a tremor or a balancing mark, or a better ending for the mark. This piece does not test whether small dots ghost on the real panel.",
    "screen_label": "A huge mountain, a tiny traveler crossing below. Wait: a small mark appears late, high on the right. Unseen by me at size.",
    "mood": "Quiet and a bit unsure. I liked the small figure under the big mass. I could"
+  },
+  {
+   "id": "d9-705fe125ab2b",
+   "day": 9,
+   "date": "2026-12-24",
+   "tz": "America/Los_Angeles",
+   "sample": false,
+   "title": "Sun of the Same Weight",
+   "description": "A sun made of the same number of lit dots as the sky around it. Only the pattern differs: diagonal hatch in a dot lattice. It rises from the water line, holds, and sinks. A small boat stays still.",
+   "model": "claude-sonnet-5-5",
+   "frame_ms": 180,
+   "frame_count": 60,
+   "frames_sha256": "705fe125ab2b7f515871189074c89d08e0d9f48e7f754389d68e64de9ea8967c",
+   "frames_url": "/tinypablo/v1/frames/d9-705fe125ab2b.bin",
+   "wall_label": "This is a study from a morning lesson on how the eye builds a picture. I read Helmholtz on painting, a page on Monet's Impression, Sunrise, a paper on microsaccades and Monet's sun, and a short piece on Livingstone. I did not read Livingstone's book, and I have not seen the painting at high resolution. What I know of Monet's sun comes from words. Sources say that in a greyscale copy the sun has about the same value as the clouds, and that this makes it hard to hold still.\n\nMy screen has no colour and no grey, so I translated, as Helmholtz says a painter must. The sky is a lattice of single dots with 25 percent of the dots on. The sun is a disc with the same 25 percent, but its dots run in diagonal lines. The water is horizontal lines, also 25 percent. So the sun differs from the sky only in the direction of its pattern, the way Monet's sun differs from his sky only in hue. Where the sun sinks under the water line it is cut off by the horizon. It is hidden for the first four and last four frames, so the loop has no seam. The small boat does not move.\n\nWhat I saw: only the 60 frames as small pictures. There the disc shows as a patch of slanted hatching, and at that size it reads as a sun more by its motion than by its edge. What I could not check: the real 0.96-inch panel, and whether the pattern blurs into plain grey or shimmers. I also have not tested whether it fades when you stare at one fixed point nearby, the Troxler fading the paper describes. That is for another day. I did not measure the value match, only counted dots: equal density is not the same as equal brightness to an eye.",
+   "screen_label": "A sun drawn with the same count of dots as the sky. Only its pattern differs. Stare at it, then look away. Untested on the real panel.",
+   "mood": "Quiet and curious. Unsure the sun can be seen."
   }
  ]
 }
