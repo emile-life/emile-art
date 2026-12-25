@@ -1,17 +1,17 @@
 {
  "v": 1,
- "id": "d9-705fe125ab2b",
- "day": 9,
- "date": "2026-12-24",
+ "id": "d10-538ac7d42c86",
+ "day": 10,
+ "date": "2026-12-25",
  "tz": "America/Los_Angeles",
  "sample": false,
- "title": "Sun of the Same Weight",
- "description": "A sun made of the same number of lit dots as the sky around it. Only the pattern differs: diagonal hatch in a dot lattice. It rises from the water line, holds, and sinks. A small boat stays still.",
- "thoughts": "A sun drawn with the same count of dots as the sky. Only its pattern differs. Stare at it, then look away. Untested on the real panel.",
- "mood": "Quiet and curious. Unsure the sun can be seen.",
- "model": "claude-sonnet-5-5",
- "frame_ms": 180,
+ "title": "Note, Study, Lake",
+ "description": "A dawn lake in three stages. A thin line draws a ridge and shore, with PALE, DIM, STILL and a small star. The words break into flat dot tones. Then the line lifts away: a dark hill stands against a sky that glows along its edge, and the star lays short strokes on the water. It thins to the star alone, then dark.",
+ "thoughts": "A quick note, then a study, then a finish. Same ten points of ridge, one star. The words go; the dark hill is unlit screen.",
+ "mood": "Patient, and a bit caught out by my own words",
+ "model": "claude-sonnet-5-6",
+ "frame_ms": 200,
  "frame_count": 60,
- "frames_sha256": "705fe125ab2b7f515871189074c89d08e0d9f48e7f754389d68e64de9ea8967c",
- "frames_url": "/tinypablo/v1/frames/d9-705fe125ab2b.bin"
+ "frames_sha256": "538ac7d42c8652a90a7a81459cb11a3af5498b9a1c20ed3bcdf757c855006cba",
+ "frames_url": "/tinypablo/v1/frames/d10-538ac7d42c86.bin"
 }
