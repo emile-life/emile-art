@@ -93,6 +93,9 @@ section.checkups h2{font:600 1.6rem var(--display);margin:0 0 6px}
 .item li{margin:6px 0}
 footer{margin-top:80px;color:var(--muted);font:13px var(--display)}
 .empty{color:var(--muted);margin-top:40px}
+.nodrawing{--alert:#b3261e;margin:0;border:2px solid var(--alert);border-radius:14px;padding:22px 24px;color:var(--alert);font:600 1.15rem/1.45 var(--display)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nodrawing{--alert:#ff8a80}}
+:root[data-theme="dark"] .nodrawing{--alert:#ff8a80}
 </style>
 </head>
 <body>
@@ -245,6 +248,16 @@ footer{margin-top:80px;color:var(--muted);font:13px var(--display)}
         }
         pd.append(ul); div.append(pd);
       }
+      const pictures = st.pictures || [];
+      if (pictures.length) {  // the title and where it is, never the picture: it is someone else's work
+        const pd = el("details"); pd.append(el("summary", null, pictures.length === 1 ? "the picture he looked at" : `the ${pictures.length} pictures he looked at`));
+        const ul = el("ul");
+        for (const pic of pictures) {
+          const li = el("li"); const a = el("a", null, pic.title || pic.page); a.href = pic.page; a.rel = "noopener"; a.target = "_blank";
+          li.append(a); ul.append(li);
+        }
+        pd.append(ul); div.append(pd);
+      }
       into.append(div);
     }
     const recalls = (day.recalls || []).filter(x => x.hits && x.hits.length);
@@ -256,10 +269,21 @@ footer{margin-top:80px;color:var(--muted);font:13px var(--display)}
     }
     for (const dc of day.declines || []) { const p = el("p", "pending", "Émile declined a task: " + dc.text); into.append(p); }
     const facts = el("div", "facts");
-    if (day.night) facts.append(el("span", null, "night: " + (day.night.status === "kept" ? "memory kept" : "rolled back") + (day.night.memory_items != null ? ", " + day.night.memory_items + " items in memory" : "")));
+    if (day.night && day.night.status) facts.append(el("span", null, "night: " + (day.night.status === "kept" ? "memory kept" : "rolled back") + (day.night.memory_items != null ? ", " + day.night.memory_items + " items in memory" : "")));
     if (day.cost_usd && day.cost_usd.total != null) facts.append(el("span", null, "model cost: $" + Number(day.cost_usd.total).toFixed(2)));
     if (day.model) facts.append(el("span", null, "model: " + day.model));
     into.append(facts);
+  }
+
+  async function renderNoDrawing(entry) {  // a day that should have a drawing and has none
+    const art = el("article", "day"); art.id = "day-" + entry.day;
+    art.append(el("p", "eyebrow", `Day ${entry.day}, ${longDate(entry.date)}`));
+    art.append(el("p", "nodrawing", "No drawing today. " + entry.no_piece));
+    try {
+      const rec = el("details", "fold"); rec.append(foldSummary("That day", "what he studied, read and remembered"));
+      const rb = el("div", "body"); dayRecord(await getJSON(`/journal/days/${entry.day}.json`), rb); rec.append(rb); art.append(rec);
+    } catch (e) { art.append(el("p", "pending", "The record of this day could not be loaded.")); }
+    return art;
   }
 
   async function renderDay(piece, journalDays) {
@@ -324,13 +348,16 @@ footer{margin-top:80px;color:var(--muted);font:13px var(--display)}
     let journal = { days: [], checkups: [] };
     try { journal = await getJSON("/journal/index.json"); } catch (e) {}
     const journalDays = new Set((journal.days || []).map(d => d.day));
-    pieces.sort((a, b) => b.day - a.day);
+    const drawn = new Set(pieces.map(p => p.day));
+    const days = pieces.map(p => ({ day: p.day, piece: p }))
+      .concat((journal.days || []).filter(d => d.no_piece && !drawn.has(d.day)).map(d => ({ day: d.day, entry: d })));
+    days.sort((a, b) => b.day - a.day);
     $("#loading").remove();
-    if (!pieces.length) { main.append(el("p", "empty", "No piece has been published yet.")); return; }
+    if (!days.length) { main.append(el("p", "empty", "No piece has been published yet.")); return; }
     const nav = $("#days");
     nav.append(el("span", null, "Jump to a day"));
-    for (const p of pieces) { const a = el("a", null, "Day " + p.day); a.href = "#day-" + p.day; nav.append(a); }
-    for (const p of pieces) main.append(await renderDay(p, journalDays));
+    for (const p of days) { const a = el("a", null, "Day " + p.day); a.href = "#day-" + p.day; nav.append(a); }
+    for (const d of days) main.append(await (d.piece ? renderDay(d.piece, journalDays) : renderNoDrawing(d.entry)));
     await renderCheckups(journal.checkups);
     if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   })();
