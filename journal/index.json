@@ -1,6 +1,16 @@
 {
  "days": [
   {
+   "day": 12,
+   "date": "2026-12-26",
+   "piece_id": "d12-b3076f20d0a4",
+   "piece_title": "Companion to a Hanging Mountain",
+   "readings": 0,
+   "reflections": 0,
+   "night": "kept",
+   "cost_usd": 4.218804
+  },
+  {
    "day": 11,
    "date": "2026-12-25",
    "piece_id": "d11-602fddacc387",
