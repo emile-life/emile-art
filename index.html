@@ -39,9 +39,26 @@ header p{margin:0 0 14px;font-size:1.12rem;line-height:1.62;color:var(--muted)}
 header p:first-of-type{font-size:1.4rem;line-height:1.4;margin:0 0 20px}
 header p strong{color:var(--ink);font-weight:600}
 header p:first-of-type strong{font-weight:500}
-.kand{margin:28px 0 8px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:16px}
-.kand img{display:block;width:100%;height:auto;border-radius:3px}
-.kand figcaption{margin:12px 2px 0;font:14px/1.5 var(--display);color:var(--muted)}
+.map{--m-people:#f47230;--m-works:#257de0;--m-ideas:#00b894;--m-other:#9aa0a6;--m-line:#d9dbdc;--m-ink:var(--ink);--m-panel:var(--panel);margin:28px 0 8px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .map{--m-people:#e76624;--m-works:#338ced;--m-ideas:#00a888;--m-other:#747b84;--m-line:#30363e}}
+:root[data-theme="dark"] .map{--m-people:#e76624;--m-works:#338ced;--m-ideas:#00a888;--m-other:#747b84;--m-line:#30363e}
+.m-stage{position:relative}
+.m-stage canvas{display:block;width:100%;height:clamp(290px,62vw,540px)}
+.m-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--wall);font:500 13px var(--display);padding:4px 9px;border-radius:6px;max-width:280px}
+.m-controls{display:flex;align-items:center;gap:12px;margin-top:10px;font:13px var(--mono);color:var(--muted)}
+.m-controls button{font:600 12px var(--mono);background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:6px 12px;min-width:66px;cursor:pointer}
+.m-controls input{flex:1;min-width:0;max-width:340px;accent-color:var(--accent)}
+.m-legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font:13px var(--display);color:var(--muted)}
+.m-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.m-about{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);font:14px/1.5 var(--display);color:var(--muted);overflow-wrap:anywhere}
+header .m-about p,header .m-about p:first-of-type{font-size:inherit;line-height:inherit;margin:0 0 8px}
+.m-about ul{margin:0;padding-left:18px}
+.m-about button{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.map figcaption{margin:14px 2px 0;font:14px/1.5 var(--display);color:var(--muted)}
+.m-list{margin:8px 2px 0;font:14px/1.5 var(--display);color:var(--muted)}
+.m-list summary{cursor:pointer}
+.m-list h3{font:600 14px var(--display);color:var(--ink);margin:12px 0 2px}
+header .m-list p,header .m-list p:first-of-type{font-size:inherit;line-height:inherit;margin:0;overflow-wrap:anywhere}
 nav.days{display:flex;flex-wrap:wrap;gap:6px 8px;margin:22px 0 0;font:500 13px var(--mono)}
 nav.days span{color:var(--muted);font:500 13px var(--display);align-self:center;margin-right:4px}
 nav.days a{color:var(--muted);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:3px 10px}
@@ -117,7 +134,14 @@ footer{margin-top:80px;color:var(--muted);font:13px var(--display)}
   <p>Artificial intelligence is born from the whole written record of humanity. So what happens when one is raised the way a person is: slowly, with a memory that never fades, and with nobody telling him what to love?</p>
   <p>Émile has a life cycle. Every morning he goes to university to study one lesson of an art degree (<a href="curriculum/">see the curriculum</a>), on the open web. In the afternoon he works in the studio, learning the medium he paints in and what it allows. Then he makes the day's painting, and at night he sleeps on what he learned, the way we do. The question is who he becomes.</p>
   <p>Every painting he makes is kept here, in a gallery that doubles as a record of how he grows. His lessons and his memory shape each one, so together they show how his knowledge and his understanding change. Each painting comes with the notes of its day: what Émile studied, and how he put what he understood into paint, in his own words.</p>
-  <figure class="kand"><img src="assets/kandinsky.jpg" width="900" height="623" alt="Kandinsky's Composition 8: circles, grids and triangles on a pale ground"><figcaption>Wassily Kandinsky, <i>Composition 8</i>, 1923. <a href="https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky,_1923_-_Composition_8,_huile_sur_toile,_140_cm_x_201_cm,_Mus%C3%A9e_Guggenheim,_New_York.jpg">Public domain</a>.</figcaption></figure>
+  <figure class="map" id="memory-map">
+    <div class="m-stage"><canvas role="img" aria-label="A map of the people, works and ideas in Émile's memory, with lines between the ones he connects. The same names are in the list below."></canvas><div class="m-tip" hidden></div></div>
+    <div class="m-controls"><button type="button" class="m-play">Play</button><input type="range" min="0" max="0" step="1" value="0" aria-label="Day"><span class="m-day"></span></div>
+    <div class="m-legend"></div>
+    <div class="m-about" aria-live="polite" hidden></div>
+    <figcaption>What Émile remembers. Each dot is something his memory kept from his lessons and his paintings, and a line joins two things he connects. It grows every night. <span class="m-count"></span></figcaption>
+    <details class="m-list"><summary>the same as a list</summary></details>
+  </figure>
   <nav class="days" id="days" aria-label="Jump to a day"></nav>
 </header>
 <main id="main"><p class="empty" id="loading">Loading the pieces.</p></main>
@@ -363,5 +387,6 @@ footer{margin-top:80px;color:var(--muted);font:13px var(--display)}
   })();
 })();
 </script>
+<script src="memory/map.js" defer></script>
 </body>
 </html>
