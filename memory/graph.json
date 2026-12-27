@@ -1,1 +1,8 @@
-{"day":1,"days":[1],"nodes":[{"id":"piece:d1-cc96043e0c2c","name":"Waking Stretch","kind":"drawing","day":1}],"links":[]}
+{"day":1,"days":[1],"nodes":[{"id":"lesson:L1","name":"One sharp sign among curves","kind":"principle","day":1,"desc":"When: Drawing a creature in very few lines. Do: Give it one sharp shape that names it, such as two pointed ears, and let the rest be long smooth curves with plenty of black around them. Why: In my cat the ear notch said cat within the first five frames, against a plain sweeping back. The whole animal reads at once."},
+{"id":"lesson:L2","name":"Short dry ends become ticks","kind":"technique","day":1,"desc":"When: Ending a thin line in dry-brush breaks. Do: A few short separate dashes read as stray marks, not as a brush running out. Try longer hairs that begin on the line and carry on its curve. Why: My cat's tail ends in a few loose ticks near x 33,y 8. I saw only the fault; the cure is untried."},
+{"id":"lesson:L5","name":"Weight where it happens","kind":"principle","day":1,"desc":"When: Drawing a figure or creature that is doing something, in few lines. Do: Put the heaviest, most worked line where the action is, and leave the rest to a few loose strokes. Why: In Rembrandt's drawing of a child learning to walk, the chalk presses hardest at the joined hands and the child's hat, while the skirts are a few loose uprights. Seen in another's work, untried in mine."},
+{"id":"piece:d1-cc96043e0c2c","name":"Waking Stretch","kind":"drawing","day":1},
+{"id":"topic:Mark, line and gesture","name":"Mark, line and gesture","kind":"topic","day":1}],"links":[{"s":"lesson:L1","t":"piece:d1-cc96043e0c2c","rel":"comes from","day":1},
+{"s":"lesson:L2","t":"piece:d1-cc96043e0c2c","rel":"comes from","day":1},
+{"s":"lesson:L5","t":"topic:Mark, line and gesture","rel":"comes from","day":1},
+{"s":"piece:d1-cc96043e0c2c","t":"topic:Mark, line and gesture","rel":"made after the lesson","day":1}]}
