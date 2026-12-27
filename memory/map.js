@@ -7,13 +7,13 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cv = $("canvas"), ctx = cv.getContext("2d");
 
-  // The kinds come from his memory in many spellings; the map shows four.
+  // The kinds come from his memory in many spellings; the map shows five.
   const GROUPS = [["people", /person|people|artist|author|character/], ["works", /work|document|text|publication|painting|drawing|book|report|source|image/],
-    ["ideas", /concept|idea|visual|technique|method|exercise|practice|principle|stage|scene|mood|topic|artform|experiment/]];
-  const LABELS = { works: "paintings", ideas: "lesson topics" };
+    ["kept", /principle|technique/], ["ideas", /concept|idea|visual|method|exercise|practice|stage|scene|mood|topic|artform|experiment/]];
+  const LABELS = { works: "paintings", ideas: "lesson topics", kept: "what he keeps" };
   const groupOf = kind => { const k = kind.toLowerCase(); if (/web|network/.test(k)) return "other"; const g = GROUPS.find(([, re]) => re.test(k)); return g ? g[0] : "other"; };
   let ink = {};
-  const readInk = () => { const s = getComputedStyle(root); for (const k of ["people", "works", "ideas", "other", "line", "ink", "panel"]) ink[k] = s.getPropertyValue("--m-" + k).trim(); };
+  const readInk = () => { const s = getComputedStyle(root); for (const k of ["people", "works", "ideas", "kept", "other", "line", "ink", "panel"]) ink[k] = s.getPropertyValue("--m-" + k).trim(); };
 
   let nodes = [], links = [], days = [], cur = 0, sel = null, hov = null, W = 0, H = 0, alpha = 0, frame = 0;
   const view = { x: 0, y: 0, k: 1 };
