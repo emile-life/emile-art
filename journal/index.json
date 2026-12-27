@@ -1,0 +1,23 @@
+{
+ "days": [
+  {
+   "day": 1,
+   "date": "2026-12-27",
+   "piece_id": "d1-cc96043e0c2c",
+   "piece_title": "Waking Stretch",
+   "readings": 0,
+   "reflections": 0,
+   "night": "kept",
+   "cost_usd": 2.173257
+  }
+ ],
+ "checkups": [
+  {
+   "sitting_id": "20261227T173052Z-837b2d",
+   "set": "before",
+   "date": "2026-12-27",
+   "runs": 5,
+   "items": 12
+  }
+ ]
+}
