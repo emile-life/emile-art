@@ -10,7 +10,7 @@
   // The kinds come from his memory in many spellings; the map shows four.
   const GROUPS = [["people", /person|people|artist|author|character/], ["works", /work|document|text|publication|painting|drawing|book|report|source|image/],
     ["ideas", /concept|idea|visual|technique|method|exercise|practice|principle|stage|scene|mood|topic|artform|experiment/]];
-  const LABELS = { people: "people", works: "works and texts", ideas: "ideas", other: "places and other things" };
+  const LABELS = { works: "paintings", ideas: "lesson topics" };
   const groupOf = kind => { const k = kind.toLowerCase(); if (/web|network/.test(k)) return "other"; const g = GROUPS.find(([, re]) => re.test(k)); return g ? g[0] : "other"; };
   let ink = {};
   const readInk = () => { const s = getComputedStyle(root); for (const k of ["people", "works", "ideas", "other", "line", "ink", "panel"]) ink[k] = s.getPropertyValue("--m-" + k).trim(); };
@@ -122,7 +122,7 @@
     sel = n;
     const box = $(".m-about"); box.replaceChildren(); box.hidden = !n;
     if (n) {
-      const head = el("p"); head.append(el("strong", null, n.name), el("span", null, ` ${n.kind}, first remembered on day ${n.day}`)); box.append(head);
+      const head = el("p"); head.append(el("strong", null, n.name), el("span", null, ` ${n.kind}, day ${n.day}`)); box.append(head);
       if (n.desc) box.append(el("p", null, n.desc));
       const ul = el("ul");
       const once = new Set();  // one line for each thing it is linked to
