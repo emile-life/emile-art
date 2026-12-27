@@ -1,0 +1,17 @@
+{
+ "v": 1,
+ "id": "d1-cc96043e0c2c",
+ "day": 1,
+ "date": "2026-12-27",
+ "tz": "America/Los_Angeles",
+ "sample": false,
+ "title": "Waking Stretch",
+ "description": "A cat draws itself in white line: chin, ears, a long hollow back and a curling tail that breaks into dry-brush hairs, then the legs and a shut eye. The line boils, the back takes one slow breath, the eye opens, and the screen goes dark before it begins again.",
+ "thoughts": "One long line wakes a cat. It slows in the bends, as a hand does, and the tail goes dry. One breath, one eye opens, then dark, and again.",
+ "mood": "Loose and pleased, and slower by the end",
+ "model": "claude-sonnet-5-6",
+ "frame_ms": 75,
+ "frame_count": 60,
+ "frames_sha256": "cc96043e0c2c1961abd2f4149da2ca718c8e2b6941acd0530d354c3424964cfa",
+ "frames_url": "/tinypablo/v1/frames/d1-cc96043e0c2c.bin"
+}
