@@ -5,4 +5,4 @@
 {"id":"topic:Mark, line and gesture","name":"Mark, line and gesture","kind":"topic","day":1}],"links":[{"s":"lesson:L1","t":"piece:d1-cc96043e0c2c","rel":"comes from","day":1},
 {"s":"lesson:L2","t":"piece:d1-cc96043e0c2c","rel":"comes from","day":1},
 {"s":"lesson:L5","t":"topic:Mark, line and gesture","rel":"comes from","day":1},
-{"s":"piece:d1-cc96043e0c2c","t":"topic:Mark, line and gesture","rel":"made after the lesson","day":1}]}
+{"s":"piece:d1-cc96043e0c2c","t":"topic:Mark, line and gesture","rel":"made before the lesson","day":1}]}
