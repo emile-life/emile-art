@@ -1,6 +1,16 @@
 {
  "days": [
   {
+   "day": 5,
+   "date": "2026-12-31",
+   "piece_id": "d5-f7e7852dddd8",
+   "piece_title": "A Lamp Passes a Bison",
+   "readings": 0,
+   "reflections": 0,
+   "night": "kept",
+   "cost_usd": 3.218481
+  },
+  {
    "day": 4,
    "date": "2026-12-30",
    "piece_id": "d4-090e0ac4932d",
