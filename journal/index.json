@@ -1,6 +1,16 @@
 {
  "days": [
   {
+   "day": 6,
+   "date": "2027-01-01",
+   "piece_id": "d6-9bc7aa24867e",
+   "piece_title": "Dog from Words, Corrected",
+   "readings": 0,
+   "reflections": 0,
+   "night": "kept",
+   "cost_usd": 3.63836
+  },
+  {
    "day": 5,
    "date": "2026-12-31",
    "piece_id": "d5-f7e7852dddd8",
