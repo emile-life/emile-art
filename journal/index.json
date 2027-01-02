@@ -1,6 +1,16 @@
 {
  "days": [
   {
+   "day": 7,
+   "date": "2027-01-02",
+   "piece_id": "d7-7c4bb9ef9355",
+   "piece_title": "Dog Without an Outline",
+   "readings": 0,
+   "reflections": 0,
+   "night": "kept",
+   "cost_usd": 3.389252
+  },
+  {
    "day": 6,
    "date": "2027-01-01",
    "piece_id": "d6-9bc7aa24867e",
